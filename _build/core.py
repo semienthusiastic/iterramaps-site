@@ -61,6 +61,11 @@ SHOWCASES = [
  dict(slug='one-route-many-looks', key='looks', name='One route, four looks', kind='looks', tag='Looks', meta='4 looks · 30 seconds each', dur=30, mf=None, poster='napa',
       blurb='The same bike tour made four ways, to show how far the look can change.'),
 ]
+# Newest films first (Patrick, 29 Nov 2026): batch 3, then batch 2, then the first films; the looks page stays last
+_ORDER = ['route66', 'blueridge', 'pch', 'grandcircle', 'peru', 'bvi', 'dc',
+          'danube', 'loire', 'puglia', 'vermont', 'otago', 'mallorca', 'tdf',
+          'napa', 'charity', 'events', 'coach', 'cruise', 'rail', 'walking', 'looks']
+SHOWCASES.sort(key=lambda s: _ORDER.index(s['key']) if s['key'] in _ORDER else len(_ORDER))
 SC = {s['slug']: s for s in SHOWCASES}
 BATCH2 = {'danube', 'loire', 'puglia', 'vermont', 'otago', 'mallorca', 'tdf', 'route66', 'blueridge', 'pch', 'grandcircle', 'peru', 'bvi', 'dc'}  # kept out of the footer list, which stays short
 KINDS = [('cycling', 'Cycling tours'), ('events', 'Events and rides'), ('coach', 'Coach tours'), ('roadtrip', 'Road trips'), ('cruise', 'Cruises'), ('sailing', 'Sailing'), ('rail', 'Rail'), ('private', 'Private journeys'), ('walking', 'Walking'), ('school', 'School trips'), ('looks', 'Looks')]
