@@ -44,12 +44,26 @@ SHOWCASES = [
       blurb='The whole ride from Port de Pollença, then the Sa Calobra hairpins again in 3D.'),
  dict(slug='alpe-dhuez-and-col-du-galibier', key='tdf', name="Alpe d'Huez and the Galibier", kind='cycling', tag='Climbs in 3D', meta='2 climbs · both in 3D', dur=83, mf='cycling-tours',
       blurb='Two Tour de France legends, each ridden in 3D with a live elevation profile.'),
+ dict(slug='route-66-road-trip', key='route66', name='Route 66', kind='roadtrip', tag='Road trip', meta='14 days · Chicago to Santa Monica', dur=93, mf='motorcoach-tours',
+      blurb='The Mother Road end to end, with Cadillac Ranch and the MidPoint Café on the way.'),
+ dict(slug='blue-ridge-parkway-drive', key='blueridge', name='The Blue Ridge Parkway', kind='roadtrip', tag='Scenic drive', meta='4 days · 469 miles', dur=88, mf=None,
+      blurb='Milepost 0 to the Smokies along the crest of the Blue Ridge, in 3D.'),
+ dict(slug='pacific-coast-highway-road-trip', key='pch', name='The Pacific Coast Highway', kind='roadtrip', tag='Road trip', meta='5 days · San Francisco to Santa Monica', dur=83, mf=None,
+      blurb='Highway 1 down the coast, by Big Sur, Morro Bay and Santa Barbara.'),
+ dict(slug='grand-circle-national-parks-by-coach', key='grandcircle', name='The Grand Circle by coach', kind='coach', tag='Coach tour', meta='9 days · a loop from Las Vegas', dur=88, mf='motorcoach-tours',
+      blurb='Zion, Bryce, Moab, Monument Valley and the Grand Canyon in one loop.'),
+ dict(slug='lima-to-machu-picchu-private-journey', key='peru', name='Lima to Machu Picchu', kind='private', tag='Private journey', meta='6 days · air, road and rail', dur=73, mf=None,
+      blurb='A flight, the Sacred Valley by car, the train, then Machu Picchu at first light.'),
+ dict(slug='british-virgin-islands-sailing-week', key='bvi', name='A BVI sailing week', kind='sailing', tag='Yacht charter', meta='7 nights · a new anchorage each night', dur=78, mf=None,
+      blurb='Norman Island to Anegada and back, on real sea routes between the islands.'),
+ dict(slug='washington-dc-school-trip', key='dc', name='A Washington DC school trip', kind='school', tag='School trip', meta='4 days · on foot and by coach', dur=78, mf=None,
+      blurb='The Capitol, the Smithsonian, the Mall, Arlington and Mount Vernon.'),
  dict(slug='one-route-many-looks', key='looks', name='One route, four looks', kind='looks', tag='Looks', meta='4 looks · 30 seconds each', dur=30, mf=None, poster='napa',
       blurb='The same bike tour made four ways, to show how far the look can change.'),
 ]
 SC = {s['slug']: s for s in SHOWCASES}
-BATCH2 = {'danube', 'loire', 'puglia', 'vermont', 'otago', 'mallorca', 'tdf'}  # kept out of the footer list, which stays short
-KINDS = [('cycling', 'Cycling tours'), ('events', 'Events and rides'), ('coach', 'Coach tours'), ('cruise', 'Cruises'), ('rail', 'Rail'), ('walking', 'Walking'), ('looks', 'Looks')]
+BATCH2 = {'danube', 'loire', 'puglia', 'vermont', 'otago', 'mallorca', 'tdf', 'route66', 'blueridge', 'pch', 'grandcircle', 'peru', 'bvi', 'dc'}  # kept out of the footer list, which stays short
+KINDS = [('cycling', 'Cycling tours'), ('events', 'Events and rides'), ('coach', 'Coach tours'), ('roadtrip', 'Road trips'), ('cruise', 'Cruises'), ('sailing', 'Sailing'), ('rail', 'Rail'), ('private', 'Private journeys'), ('walking', 'Walking'), ('school', 'School trips'), ('looks', 'Looks')]
 # ---- every audience page that exists
 MADEFOR = [
  dict(slug='cycling-tours', name='Cycling tours', long='Cycling tour operators', film='napa-and-sonoma-by-bike', nav='Every day of the tour, on the real roads',
@@ -197,8 +211,8 @@ def crumbs(items, cls='rt-crumbs'):   # [(name, path or None)], last one is the 
         out.append(f'<span aria-current="page">{e(n)}</span>' if last else (f'<a href="/{u}">{e(n)}</a>' if u is not None else f'<span>{e(n)}</span>'))
     return f'<nav class="{cls}" aria-label="Breadcrumb">' + ' <span aria-hidden="true">›</span> '.join(out) + '</nav>'
 # Films whose small web copy (wide.web.mp4 and so on) is on R2: add the folder name here, e.g. {'napa', 'charity'}, and rebuild.
-WEB_READY = {'charity', 'looks', 'coach', 'cruise', 'rail', 'walking', 'events', 'danube', 'loire', 'puglia', 'vermont', 'otago', 'mallorca', 'tdf'}
-SHAPED = {'coach', 'cruise', 'rail', 'napa', 'charity', 'danube', 'loire', 'puglia', 'vermont', 'otago', 'mallorca', 'tdf'}  # films with vertical and square versions
+WEB_READY = {'charity', 'looks', 'coach', 'cruise', 'rail', 'walking', 'events', 'danube', 'loire', 'puglia', 'vermont', 'otago', 'mallorca', 'tdf', 'route66', 'blueridge', 'pch', 'grandcircle', 'peru', 'bvi', 'dc'}
+SHAPED = {'coach', 'cruise', 'rail', 'napa', 'charity', 'danube', 'loire', 'puglia', 'vermont', 'otago', 'mallorca', 'tdf', 'route66', 'blueridge', 'pch', 'grandcircle', 'peru', 'bvi', 'dc'}  # films with vertical and square versions
 def video(src, label, poster_=None, aspect='wide', auto=False, main=False, thumb=None):
     if src.startswith(R2) and src[len(R2):].split('/')[0] in WEB_READY: src = src[:-4] + '.web.mp4'
     a = f' poster="{poster_}"' if poster_ else ''

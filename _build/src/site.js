@@ -140,12 +140,43 @@ const players = [];
 $$("[data-open-video]").forEach(b => b.addEventListener("click", () => openVideo(b.dataset.openVideo, b.dataset.aspect, b.dataset.title, b.dataset.poster || "", b)));
 // a GIF that isn't uploaded yet: drop its tile so the row closes up
 $$(".pg-gif img").forEach(i => { const drop = () => { const r = i.closest(".rt-shapes"); if (r) r.classList.remove("pg-shapes4"); i.closest(".pg-gif").remove(); }; i.addEventListener("error", drop); if (i.complete && i.naturalWidth === 0 && i.getAttribute("src") && i.loading !== "lazy") drop(); });
-// "Play all four from the start" on the looks page
+// Looks page: "Play all from the start" (sticky), family filters and the small "Full screen" buttons
+const hdr = $(".hd");
+const setHd = () => document.documentElement.style.setProperty("--hd-h", (hdr ? hdr.offsetHeight : 0) + "px");
+setHd(); addEventListener("resize", setHd);
+const onScreenNow = v => { const r = v.getBoundingClientRect(), top = hdr ? hdr.offsetHeight : 0; return r.bottom > top && r.top < innerHeight && r.width > 0; };
 const sync = $(".pg-lv-sync");
+// every video in view starts again together; the rest go back to the start and play from there when scrolled to
 if (sync) sync.addEventListener("click", () => {
-  const ps = players.filter(p => p.v.closest(".pg-lv")); ps.forEach(p => { p.load(p.v); p.v.pause(); p.v._held = false; });
-  Promise.all(ps.map(p => new Promise(r => p.v.readyState >= 3 ? r() : p.v.addEventListener("canplay", r, { once: true })))).then(() => ps.forEach(p => { try { p.v.currentTime = 0; } catch (e) {} p.v.play().catch(() => {}); }));
+  const ps = players.filter(p => p.v.closest(".pg-lv") && !p.v.closest("[hidden]"));
+  const on = ps.filter(p => onScreenNow(p.v));
+  ps.forEach(p => { p.v._held = false; if (!on.includes(p)) { p.v.pause(); if (p.v._loaded) { try { p.v.currentTime = 0; } catch (e) {} } } });
+  on.forEach(p => { p.load(p.v); p.v.pause(); });
+  Promise.all(on.map(p => new Promise(r => p.v.readyState >= 3 ? r() : p.v.addEventListener("canplay", r, { once: true })))).then(() => on.forEach(p => { try { p.v.currentTime = 0; } catch (e) {} p.v.play().catch(() => {}); }));
 });
+$$(".lv-chip").forEach(c => c.addEventListener("click", () => {
+  const f = c.dataset.fam; c.scrollIntoView({ block: "nearest", inline: "nearest", behavior: reduceMotion ? "auto" : "smooth" });
+  $$(".lv-chip").forEach(x => x.setAttribute("aria-pressed", String(x === c)));
+  $$(".lv-fam").forEach(g => { const show = f === "all" || g.dataset.fam === f; g.hidden = !show; if (!show) $$("video", g).forEach(v => v.pause()); });
+  const lv = $(".lv2"); if (!lv) return;
+  const top = lv.getBoundingClientRect().top + scrollY - (hdr ? hdr.offsetHeight : 0) - 4;
+  if (scrollY > top) scrollTo({ top, behavior: reduceMotion ? "auto" : "smooth" });
+}));
+// "Full screen": the full-quality file in the player, taken full screen where the browser allows it
+$$(".lv-fs").forEach(b => b.addEventListener("click", () => {
+  const v = $("video", b.closest("figure")); if (!v) return;
+  v._held = true; v.pause();
+  openVideo(b.dataset.full, "16:9", v.getAttribute("aria-label") || "Video", v.getAttribute("poster") || "", b, 0);
+  if (!dlg || !dlg.open) return;
+  const req = dv.requestFullscreen || dv.webkitRequestFullscreen;
+  if (req) Promise.resolve(req.call(dv)).then(() => { dv._fs = true; }).catch(() => {});
+  else if (dv.webkitEnterFullscreen) { try { dv.webkitEnterFullscreen(); dv._fs = true; } catch (e) {} }
+}));
+if (dv) {
+  const leave = () => { if (dv._fs && !(document.fullscreenElement || document.webkitFullscreenElement)) { dv._fs = false; if (dlg.open) dlg.close(); } };
+  document.addEventListener("fullscreenchange", leave); document.addEventListener("webkitfullscreenchange", leave);
+  dv.addEventListener("webkitendfullscreen", () => { dv._fs = false; if (dlg.open) dlg.close(); });
+}
 
 // ---- 4. "Jump to" buttons: play the page's main video from that moment
 $$("[data-at]").forEach(b => b.addEventListener("click", () => {
