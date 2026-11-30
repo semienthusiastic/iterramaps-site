@@ -265,7 +265,7 @@ def how():
       <h2 class="h2" id="get-t" style="margin-bottom:28px">What you get</h2>
       <div class="two">
         <div class="panel"><h3>The files</h3><ul><li>MP4 video in widescreen 16:9, vertical 9:16 and square 1:1, up to 4K</li><li>A still poster image for brochures and email</li><li>An animated GIF for emails, on request</li><li>Silent by default, so it autoplays anywhere</li></ul></div>
-        <div class="panel"><h3>Your house style</h3><ul><li>Your logo, colours, font and icons, set once</li><li>Saved, so every later video matches</li><li>Or start from one of our ready-made looks</li></ul><p style="margin-top:14px"><a class="more-link" href="/showcase/one-route-many-looks/">See one route in four looks</a></p></div>
+        <div class="panel"><h3>Your house style</h3><ul><li>Your logo, colours, font and icons, set once</li><li>Saved, so every later video matches</li><li>Or start from one of our ready-made looks</li></ul><p style="margin-top:14px"><a class="more-link" href="/showcase/one-route-many-looks/">See one route in twenty looks</a></p></div>
       </div>
     </div>
   </section>
@@ -430,7 +430,7 @@ def showcase_index():
 
 def madefor_index():
     other = [('Walking holidays', 'camino-sarria-to-santiago', 'The trail itself, stage by stage, with the climbs.'), ('Cruises and island trips', 'alaska-inside-passage', 'Sea days and ports of call on one map.'),
-             ('Rail journeys', 'switzerland-by-rail', 'The route follows the trains, in a look as polished as the trip.'), ('Any trip, in your look', 'one-route-many-looks', 'The same route made four ways.')]
+             ('Rail journeys', 'switzerland-by-rail', 'The route follows the trains, in a look as polished as the trip.'), ('Any trip, in your look', 'one-route-many-looks', 'The same route made twenty ways.')]
     ol = ''.join(f'<li><a class="card-link" href="/showcase/{s}/"><div class="bd"><h3>{e(n)}</h3><p>{e(p)}</p><span class="go">Watch the film</span></div></a></li>' for n, s, p in other)
     body = f'''  <section class="pagehead">
     <div class="wrap">

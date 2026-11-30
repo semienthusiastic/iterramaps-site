@@ -58,8 +58,8 @@ SHOWCASES = [
       blurb='Norman Island to Anegada and back, on real sea routes between the islands.'),
  dict(slug='washington-dc-school-trip', key='dc', name='A Washington DC school trip', kind='school', tag='School trip', meta='4 days · on foot and by coach', dur=78, mf=None,
       blurb='The Capitol, the Smithsonian, the Mall, Arlington and Mount Vernon.'),
- dict(slug='one-route-many-looks', key='looks', name='One route, four looks', kind='looks', tag='Looks', meta='4 looks · 30 seconds each', dur=30, mf=None, poster='napa',
-      blurb='The same bike tour made four ways, to show how far the look can change.'),
+ dict(slug='one-route-many-looks', key='looks', name='One route, twenty looks', kind='looks', tag='Looks', meta='20 looks · 30 seconds each', dur=30, mf=None, poster='napa',
+      blurb='The same bike tour made twenty ways, to show how far the look can change.'),
 ]
 # Newest films first (Patrick, 29 Nov 2026): batch 3, then batch 2, then the first films; the looks page stays last
 _ORDER = ['route66', 'blueridge', 'pch', 'grandcircle', 'peru', 'bvi', 'dc',
