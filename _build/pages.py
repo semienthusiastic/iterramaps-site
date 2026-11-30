@@ -31,6 +31,13 @@ STEPS = '''<ol class="steps steps4">
         <li><h3>You review</h3><p>Ask for changes to timing, labels, colours or the camera. One round is included.</p></li>
         <li><h3>We deliver</h3><p>MP4s in widescreen, vertical and square, up to 4K, ready to post anywhere.</p></li>
       </ol>'''
+ORDER_STEPS = '''      <ol class="order-steps">
+        <li><strong>Free sample first.</strong> Send one tour link and we make a 15-second sample in your colours.</li>
+        <li><strong>Order.</strong> Tell us which routes you want. We confirm the price and schedule by email.</li>
+        <li><strong>Pay 50% to start,</strong> by card, through a secure payment link.</li>
+        <li><strong>First version within 5 working days</strong> (for up to five videos), with one round of changes.</li>
+        <li><strong>Pay the other 50% on delivery,</strong> and we send the full-quality files.</li>
+      </ol>'''
 MAILQ = 'mailto:hello@iterramaps.com?subject=' + 'Quote%20for%20a%20set%20of%20route%20videos'
 def plans(h='h3'):
     return f'''<div class="plans">
@@ -184,6 +191,15 @@ def home():
     </div>
   </section>
 
+  <section class="section" style="padding-top:0" aria-labelledby="about-title">
+    <div class="wrap about-short">
+      <p class="eyebrow">About us</p>
+      <h2 class="h2" id="about-title">Iterra Maps is run by Patrick Casey, in Dublin, Ireland.</h2>
+      <p class="lead">We make animated route map videos for tour companies and events: cycling tours, charity rides, coach trips, cruises and walking holidays. Every video is made on our own mapping software, along the real roads and trails of your route.</p>
+      <p><a class="more-link" href="/about/">More about us</a> <span class="about-mail">or write to <a href="mailto:hello@iterramaps.com">hello@iterramaps.com</a></span></p>
+    </div>
+  </section>
+
   <section class="section" id="faq" aria-labelledby="faq-title">
     <div class="faq wrap">
       <h2 class="h2" id="faq-title" style="margin-bottom:28px">Questions</h2>
@@ -230,6 +246,13 @@ def pricing():
         <div class="panel"><h3>A week-long ride</h3><ul><li>One route video for the reveal: {usd('$179', '€169')}</li><li>A clip for each of 7 days: {usd('7 × $69 = $483', '7 × €69 = €483')}</li><li><strong>Total: {usd('$662', '€652')}</strong></li></ul></div>
         <div class="panel"><h3>Five tours in one style</h3><ul><li>Five route videos: {usd('5 × $159', '5 × €149')}</li><li>Each in widescreen, vertical and square</li><li><strong>Total: {usd('$795', '€745')}</strong></li></ul></div>
       </div>
+    </div>
+  </section>
+  <section class="section" style="padding-top:0" id="ordering" aria-labelledby="order-t">
+    <div class="wrap">
+      <h2 class="h2" id="order-t" style="margin-bottom:28px">How ordering and payment work</h2>
+{ORDER_STEPS}
+      <p class="order-refund">If the first version misses the brief and the round of changes can’t put it right, we refund your 50% and you owe nothing more. <a href="/terms/">Terms</a></p>
     </div>
   </section>
   <section class="section" style="padding-top:0" aria-labelledby="pfaq-t">
@@ -455,3 +478,53 @@ def madefor_index():
     page('made-for/', 'Who it’s for: route map videos for tours, rides and journeys · Iterra Maps',
          'Animated route map videos for cycling tour operators, cycling events and charity rides, motorcoach and group tours, walking holidays, cruises and rail journeys.',
          body, cur='made-for', ld=[bc_ld([('Iterra Maps', ''), ('Who it’s for', 'made-for/')])])
+
+# ---------------------------------------------------------------- about and terms (decided 30 Nov: no photo, Dublin named, no VAT line)
+def about():
+    body = f'''  <article class="prose">
+    {crumbs([('Iterra Maps', ''), ('About', None)], 'crumbs')}
+    <h1>About Iterra Maps</h1>
+    <p class="lead">Iterra Maps is run by Patrick Casey, in Dublin, Ireland.</p>
+    <p>We make animated route map videos for tour companies and events: cycling tours, charity rides, coach trips, cruises and walking holidays. Every video is made on our own mapping software, along the real roads and trails of your route.</p>
+    <p>The person who answers your email is the person who makes your video. There’s no account manager and no handover. You send the route, we check it against your itinerary, and you get a first version within 5 working days.</p>
+    <p>We reply within one working day. Write to <a href="mailto:hello@iterramaps.com">hello@iterramaps.com</a>, or <a href="/sample.html">start with a free sample of your own route</a>.</p>
+    <p class="small">See <a href="/pricing/#ordering">how ordering and payment work</a> and our <a href="/terms/">terms</a>.</p>
+  </article>'''
+    ab = {"@context": "https://schema.org", "@type": "AboutPage", "name": "About Iterra Maps", "url": BASE + "/about/",
+          "mainEntity": {"@type": "ProfessionalService", "name": "Iterra Maps", "url": BASE + "/", "email": "hello@iterramaps.com", "founder": {"@type": "Person", "name": "Patrick Casey"},
+                         "address": {"@type": "PostalAddress", "addressLocality": "Dublin", "addressCountry": "IE"}}}
+    page('about/', 'About Iterra Maps: animated route map videos, made in Dublin',
+         'Iterra Maps is run by Patrick Casey in Dublin, Ireland. The person who answers your email is the person who makes your video.',
+         body, cur='about', main_cls='wrap', ld=[ab, bc_ld([('Iterra Maps', ''), ('About', 'about/')])])
+
+def terms():
+    body = f'''  <article class="prose">
+    {crumbs([('Iterra Maps', ''), ('Terms', None)], 'crumbs')}
+    <h1>Terms</h1>
+    <p class="small">Last updated: November 30, 2026</p>
+    <p>These are the terms for every order. They are short on purpose. If anything here is unclear, write to <a href="mailto:hello@iterramaps.com">hello@iterramaps.com</a> before you order.</p>
+    <h2>Who we are</h2>
+    <p>Iterra Maps, Patrick Casey, Dublin, Ireland. <a href="mailto:hello@iterramaps.com">hello@iterramaps.com</a>.</p>
+    <h2>Quotes</h2>
+    <p>Prices are confirmed in writing by email and hold for 30 days, unless the quote says otherwise.</p>
+    <h2>Payment</h2>
+    <p>You pay 50% when you order and 50% on delivery, by card, through a secure payment link. You see the first version on a private page; the full-quality files are sent once the second payment is made.</p>
+    <h2>Refunds and cancelling</h2>
+    <p>If the first version misses the brief and the round of changes can’t put it right, we refund your 50% and you owe nothing more.</p>
+    <p>If you cancel before we start, we refund you in full. After that, the 50% covers the work done.</p>
+    <h2>Using the videos</h2>
+    <p>You can use the videos in your own marketing, on any channel, for as long as you like, and you can trim or edit them. You can’t resell them, or our map style, as a product for others.</p>
+    <p>The map data credit (© OpenStreetMap contributors) stays in the corner, as the map license requires. The small Iterra Maps mark stays unless you order the clean version.</p>
+    <h2>Your material</h2>
+    <p>You confirm you have the right to use the logos, routes and photos you send us. We use them only to make your videos.</p>
+    <h2>Showing your video</h2>
+    <p>We only show your video publicly, in our showcase or anywhere else, with your permission.</p>
+    <h2>Changes</h2>
+    <p>One round of changes is included. If the route changes after delivery, we remake the video at half its price.</p>
+    <h2>Maps are for marketing</h2>
+    <p>The videos show a route for promotion. They are not a navigation aid. Our liability is limited to what you paid for the video concerned.</p>
+    <h2>Law</h2>
+    <p>These terms are governed by Irish law.</p>
+  </article>'''
+    page('terms/', 'Terms · Iterra Maps', 'The terms for every Iterra Maps order: quotes, payment, refunds, using the videos and your material.',
+         body, cur='terms', main_cls='wrap', ld=[bc_ld([('Iterra Maps', ''), ('Terms', 'terms/')])])

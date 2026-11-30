@@ -77,7 +77,7 @@ def check():
 if __name__ == '__main__':
     copy_static(); images(); assets()
     dates = json.load(open(HERE + 'dates.json'))
-    pages.home(); pages.pricing(); pages.how(); pages.sample(); pages.thanks(); pages.notfound(); pages.showcase_index(); pages.madefor_index()
+    pages.home(); pages.pricing(); pages.how(); pages.sample(); pages.thanks(); pages.notfound(); pages.showcase_index(); pages.madefor_index(); pages.about(); pages.terms()
     pages2.events(); pages2.new_showcases(dates); pages3.batch2_showcases(dates); pages4.batch3_showcases(dates)
     for p in ('made-for/cycling-tours/', 'made-for/motorcoach-tours/'): pages2.carry(p, 'made-for', 'madefor')
     for p in ('showcase/alaska-inside-passage/', 'showcase/napa-and-sonoma-by-bike/', 'showcase/one-route-many-looks/', 'showcase/texas-hill-country-charity-ride/'): pages2.carry(p, 'showcase', 'showcase')

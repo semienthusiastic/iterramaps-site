@@ -298,3 +298,12 @@ body { padding-bottom: var(--ck-h, 0px); }
   .lv2 .pg-lv-sync { min-height: 38px; padding: 0 12px; font-size: 14px; }
   .lv-fam-h span { display: block; margin: 4px 0 0; }
 }
+
+/* ordering steps on Pricing, short About on the homepage (30 Nov) */
+.order-steps{margin:0;padding:0;list-style:none;counter-reset:os;display:grid;gap:14px;max-width:46em}
+.order-steps li{counter-increment:os;position:relative;padding-left:44px;font-size:17px;line-height:1.55}
+.order-steps li::before{content:counter(os);position:absolute;left:0;top:1px;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--on-ink);font:600 14px/30px var(--mono);text-align:center}
+.order-refund{margin-top:22px;max-width:46em}
+.about-short>*{max-width:46em}
+.about-short .h2{margin:10px 0 14px;text-wrap:balance}
+.about-mail{margin-left:12px}

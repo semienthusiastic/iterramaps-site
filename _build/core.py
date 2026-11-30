@@ -133,7 +133,7 @@ def footer():
       </div>
       <nav aria-labelledby="ft-sc"><h2 id="ft-sc">Showcase</h2><ul>{sc}<li><a href="/showcase/">All films</a></li></ul></nav>
       <nav aria-labelledby="ft-mf"><h2 id="ft-mf">Who it’s for</h2><ul>{mf}<li><a href="/made-for/">All kinds of trip</a></li></ul></nav>
-      <nav aria-labelledby="ft-co"><h2 id="ft-co">Iterra Maps</h2><ul><li><a href="/how-it-works/">How it works</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/sample.html">{CTA}</a></li><li><a href="/privacy.html">Privacy notice</a></li><li><a href="#" class="js-cookie-settings">Cookie settings</a></li></ul></nav>
+      <nav aria-labelledby="ft-co"><h2 id="ft-co">Iterra Maps</h2><ul><li><a href="/how-it-works/">How it works</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/sample.html">{CTA}</a></li><li><a href="/about/">About</a></li><li><a href="/terms/">Terms</a></li><li><a href="/privacy.html">Privacy notice</a></li><li><a href="#" class="js-cookie-settings">Cookie settings</a></li></ul></nav>
     </div>
     <div class="ft-base"><span>Map data in videos © OpenStreetMap contributors</span><span>© <span class="js-year">2026</span> Iterra Maps</span></div>
   </div>
