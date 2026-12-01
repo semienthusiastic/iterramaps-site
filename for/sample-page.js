@@ -106,10 +106,10 @@
   const mainV = vids.find(v => ratio(v.aspect) > 1.2) || vids[0];
   const others = vids.filter(v => v !== mainV);
   const altV = S.alt ? prep(S.alt.videos)[0] : null;
-  const fixedNote = `<aside class="sp-fixed">${PEN}<p><strong>Nothing here is fixed.</strong> ${altV ? "These looks are our suggestions" : "This look is our suggestion"}, based on your website. Colors, fonts, map style, icons and wording can all be changed to suit you.</p></aside>`;
+  const fixedNote = `<aside class="sp-fixed">${PEN}<p><strong>Nothing here is fixed.</strong> ${altV ? "These looks are just our suggestions" : "This look is just our suggestion"}. Colors, fonts, map style, icons and wording can all change.</p></aside>`;
   const mainBlock = mainV ? `
     <section class="sp-main" aria-label="${altV ? "Your look" : "Your sample"}">
-      ${altV ? `<div class="sp-look-head"><span class="sp-badge">${STAR}Your look</span>${S.look ? `<h2>${esc(S.look)}</h2>` : ""}<span>Our suggestion, based on your website</span></div>` : ""}
+      
       ${fig(mainV, "main")}
     </section>` : '<p class="small">Videos coming soon.</p>';
   const shapeVids = others.map(v => ratio(v.aspect) < 0.9 ? fig(v, "phone") : Math.abs(ratio(v.aspect) - 1) < 0.1 ? fig(v, "post") : fig(v, "plain")).join("");
@@ -157,12 +157,12 @@
   </header>
   <main id="main" class="wrap sp">
     <section class="sp-hero">
-      <p class="eyebrow">Free sample</p>
-      <h1>${greeting}<em>${esc(S.tour)}</em> in motion.</h1>
-      <p class="lead">${intro}</p>
+      <div class="sp-hero-title"><p class="eyebrow">Free sample</p>
+      <h1>${greeting}<em>${esc(S.tour)}</em> in motion.</h1></div>
+      ${altV ? `<div class="sp-look-head"><span class="sp-badge">${STAR}Your look</span>${S.look ? `<h2>${esc(S.look)}</h2>` : ""}</div>` : ""}
+      <div class="sp-hero-side"><p class="lead">${intro}</p>${fixedNote}</div>
     </section>
 
-    ${fixedNote}
     ${mainBlock}
     ${shapes}
     ${altBlock}

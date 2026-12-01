@@ -134,3 +134,17 @@
   .sp-alt-icon { width: 44px; height: 44px; }
   .sp-alt-more { width: 100%; justify-content: center; }
 }
+
+/* ---------- compact top (Dec 2026): headline left, intro + "nothing is fixed" right, "Your look" label under the headline ---------- */
+.sp { padding-top: clamp(24px, 2.6vw, 36px); }
+.sp-hero { max-width: none; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 20px 56px; align-items: start; margin-bottom: clamp(24px, 2.6vw, 32px); }
+.sp-hero h1 { font-size: clamp(34px, 3.9vw, 52px); margin: 10px 0 0; }
+.sp-hero .lead { font-size: 16.5px; line-height: 1.6; margin: -5px 0 0; max-width: none; }
+.sp-hero-side .sp-fixed { margin: 16px 0 0; padding: 10px 16px 10px 10px; gap: 12px; border-radius: 12px; max-width: none; }
+.sp-hero-side .sp-fixed > svg { width: 36px; height: 36px; padding: 9px; }
+.sp-hero-side .sp-fixed p { font-size: 14.5px; line-height: 1.45; }
+@media (max-width: 900px) { .sp-hero { grid-template-columns: 1fr; } .sp-hero .lead { margin-top: 0; } }
+.sp-hero-title { grid-column: 1; grid-row: 1; }
+.sp-hero-side { grid-column: 2; grid-row: 1 / span 2; }
+.sp-hero .sp-look-head { grid-column: 1; grid-row: 2; align-self: end; }
+@media (max-width: 900px) { .sp-hero-title, .sp-hero-side, .sp-hero .sp-look-head { grid-column: 1; grid-row: auto; } .sp-hero .sp-look-head { order: 3; } }
