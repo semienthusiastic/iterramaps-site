@@ -7,6 +7,8 @@
     videos: [], offer: "", from: "Patrick", email: "hello@iterramaps.com",
     mode: "feedback",   // "feedback": ask for their opinion (no prices); "sale": show the offer and pricing
     note: "",         // feedback mode: text above the feedback button ("" = standard text)
+    look: "",         // name of the main look, e.g. "Relief, in your colors"
+    alt: null,        // optional second look for contrast: { name: "Midnight", videos: [ one widescreen video ] }
   }, window.SAMPLE || {});
   S.note = S.note || "We’re getting Iterra Maps ready for the 2027 season and asking a few tour operators for honest feedback first. The video is yours to keep and use, whatever you think of it.";
   // what a finished video includes: sales wording only on "sale" pages
@@ -29,6 +31,10 @@
   const ratio = a => { const [w, h] = String(a || "16:9").split(":").map(Number); return w > 0 && h > 0 ? w / h : 16 / 9; };
   const DL = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0L4.5 6.5M8 10l3.5-3.5M2.5 13.5h11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const FS = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const SWAP = '<svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3l4 4-4 4"/><path d="M3 7h18"/><path d="M7 21l-4-4 4-4"/><path d="M21 17H3"/></svg>';
+  const ARROW = '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  const STAR = '<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.9 7.5.6-5.7 4.9 1.8 7.3L12 17.8 5.4 21.7l1.8-7.3L1.5 9.5 9 8.9z" fill="currentColor"/></svg>';
+  const PEN = '<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>';
   const MAIL = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3.5h12v9H2zM2.5 4l5.5 4.5L13.5 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>';
   const LOGO = '<svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" fill="none" stroke="#0e1b24" stroke-width="3"/><ellipse cx="32" cy="32" rx="12" ry="27" fill="none" stroke="#0e1b24" stroke-opacity=".28" stroke-width="2.5"/><path d="M5 32H59" stroke="#0e1b24" stroke-opacity=".28" stroke-width="2.5"/><path d="M11 46C22 50 30 30 38 28C46 26 46 18 50 14" fill="none" stroke="#ff5a36" stroke-width="5.5" stroke-linecap="round"/><circle cx="11" cy="46" r="4.5" fill="#0e1b24"/><circle cx="50" cy="14" r="5.5" fill="#fff" stroke="#0e1b24" stroke-width="3.5"/></svg>';
 
@@ -69,27 +75,72 @@
 
   // video files live on R2 (media.iterramaps.com); a plain file name is looked up in S.media
   const videoUrl = src => /^https?:\/\//.test(src) || !S.media ? src : S.media.replace(/\/?$/, "/") + src;
+  const prep = list => (list || []).filter(v => v && v.src).map(v => Object.assign({}, v, { src: videoUrl(v.src), web: v.web ? videoUrl(v.web) : "" }));
   let vi = 0; // one running number for every video on the page
-  const videoList = list => (list || []).filter(v => v && v.src).map(v => Object.assign({}, v, { src: videoUrl(v.src), web: v.web ? videoUrl(v.web) : "" })).map(v => {
-    const i = vi++;
-    const r = ratio(v.aspect), tall = r < 1;
+  // kind: "main" (full width), "phone" (vertical, in a phone frame), "post" (square, as a feed post), "alt" (second look), "plain"
+  const fig = (v, kind = "plain") => {
+    const i = vi++, r = ratio(v.aspect), tall = r < 1;
     const file = v.file || `${slug(S.company) || "iterra"}-${slug(S.tour) || "sample"}-${String(v.aspect || "16:9").replace(":", "x")}.mp4`;
-    return `<figure class="sp-video${tall ? " tall" : ""}" style="--r:${r.toFixed(4)}">
-      <div class="sp-frame" style="aspect-ratio:${r.toFixed(4)}">
+    const label = v.label && kind !== "phone" && kind !== "post" ? `<span class="sp-label">${esc(v.label)}</span>` : "";
+    const frame = `<div class="sp-frame" style="aspect-ratio:${r.toFixed(4)}">
         <video controls muted loop playsinline preload="metadata" data-autoplay${v.poster ? ` poster="${esc(v.poster)}"` : ""} src="${esc(v.web || v.src)}"${v.web ? ` data-full="${esc(v.src)}"` : ""} aria-label="${esc(v.label || "Sample video")}"></video>
+        ${kind === "alt" ? '<span class="sp-alt-tag" aria-hidden="true">Alternative look</span>' : ""}
         <p class="sp-missing" hidden>This video is on its way.</p>
-      </div>
-      <figcaption>${v.label ? `<span class="sp-label">${esc(v.label)}</span>` : ""}
+      </div>`;
+    const wrapped = kind === "phone" ? `<div class="sp-phone">${frame}<span class="sp-phone-bar" aria-hidden="true"></span></div>`
+      : kind === "post" ? `<div class="sp-post"><div class="sp-post-head">${S.logo ? `<img src="${esc(S.logo)}" alt="">` : ""}<span><b>${esc(S.company)}</b><span>${esc(S.tour)}</span></span></div>${frame}</div>`
+      : frame;
+    const shapeName = kind === "phone" ? `<span class="sp-shape-name"><b>Vertical</b><span>${esc(v.use || "Instagram, Reels and Stories")}</span></span>`
+      : kind === "post" ? `<span class="sp-shape-name"><b>Square</b><span>${esc(v.use || "Facebook and email newsletters")}</span></span>` : "";
+    return `<figure class="sp-video sp-${kind}-vid${tall ? " tall" : ""}" style="--r:${r.toFixed(4)}">
+      ${wrapped}
+      <figcaption>${shapeName}${label}
         <span class="sp-actions">
           <button type="button" class="sp-fs" data-i="${i}">${FS}<span>Watch full screen</span></button>
           <a class="sp-dl" href="${esc(v.src)}" download="${esc(file)}" data-i="${i}">${DL}<span>Download HD file</span></a>
         </span>
         <span class="sp-quality">The download is the full-quality file: <b class="sp-res">the full-resolution video</b>.</span></figcaption>
     </figure>`;
-  }).join("");
-  const videos = videoList(S.videos);
-  // optional second row, e.g. an extra clip: more: { title: "…", text: "…", videos: [ … ] }
-  const moreVideos = S.more ? videoList(S.more.videos) : "";
+  };
+  const vids = prep(S.videos);
+  const mainV = vids.find(v => ratio(v.aspect) > 1.2) || vids[0];
+  const others = vids.filter(v => v !== mainV);
+  const altV = S.alt ? prep(S.alt.videos)[0] : null;
+  const fixedNote = `<aside class="sp-fixed">${PEN}<p><strong>Nothing here is fixed.</strong> ${altV ? "These looks are our suggestions" : "This look is our suggestion"}, based on your website. Colors, fonts, map style, icons and wording can all be changed to suit you.</p></aside>`;
+  const mainBlock = mainV ? `
+    <section class="sp-main" aria-label="${altV ? "Your look" : "Your sample"}">
+      ${altV ? `<div class="sp-look-head"><span class="sp-badge">${STAR}Your look</span>${S.look ? `<h2>${esc(S.look)}</h2>` : ""}<span>Our suggestion, based on your website</span></div>` : ""}
+      ${fig(mainV, "main")}
+    </section>` : '<p class="small">Videos coming soon.</p>';
+  const shapeVids = others.map(v => ratio(v.aspect) < 0.9 ? fig(v, "phone") : Math.abs(ratio(v.aspect) - 1) < 0.1 ? fig(v, "post") : fig(v, "plain")).join("");
+  const shapeRows = others.map(v => { const r = ratio(v.aspect), n = r < 0.9 ? "Vertical" : Math.abs(r - 1) < 0.1 ? "Square" : "Widescreen"; return `<li><span>${n}</span><span>${esc(v.aspect || "")}</span></li>`; }).join("");
+  const shapes = others.length ? `
+    <section class="sp-shapes" aria-label="The same video in other shapes">
+      <div class="sp-shapes-text">
+        <p class="sp-shapes-eyebrow">Same video, every shape</p>
+        <h2>Ready for Reels, Stories and the feed</h2>
+        <p>Each shape is laid out again for its frame, not cropped, so the route, cards and logo always fit.</p>
+        <ul><li><span>Widescreen</span><span>16:9 · above</span></li>${shapeRows}</ul>
+      </div>
+      ${shapeVids}
+    </section>` : "";
+  const altBlock = altV ? `
+    <section class="sp-alt" aria-label="An alternative look, for comparison">
+      <div class="sp-alt-banner">
+        <div class="sp-alt-title"><span class="sp-alt-icon">${SWAP}</span><div>
+          <p class="sp-alt-eyebrow">For comparison only</p>
+          <h2>An alternative look${S.alt.name ? `: ${esc(S.alt.name)}` : ""}</h2>
+          <p>The same route in a completely different style, and just one of many looks you can choose from.</p>
+        </div></div>
+        <a class="sp-alt-more" href="../../showcase/one-route-many-looks/">See other looks${ARROW}</a>
+      </div>
+      <div class="sp-alt-body">
+        ${fig(altV, "alt")}
+        <p class="sp-alt-note">Widescreen only. If you prefer this style, we can make all your videos in it.</p>
+      </div>
+    </section>` : "";
+  // optional extra row, e.g. day clips: more: { title: "…", text: "…", videos: [ … ] }
+  const moreVideos = S.more ? prep(S.more.videos).map(v => fig(v, "plain")).join("") : "";
   const more = moreVideos ? `
     <section class="sp-more-vids" aria-label="${esc(S.more.title || "More videos")}">
       ${S.more.title ? `<h2>${esc(S.more.title)}</h2>` : ""}${S.more.text ? `<p>${esc(S.more.text)}</p>` : ""}
@@ -111,8 +162,11 @@
       <p class="lead">${intro}</p>
     </section>
 
-    ${videos ? `<p class="sp-howto">The videos below are small previews. Press <b>Watch full screen</b> to see each one at full size, and use the download buttons to save the full-quality files.</p>` : ""}
-    <section class="sp-videos" aria-label="Sample videos">${videos || '<p class="small">Videos coming soon.</p>'}</section>${more}
+    ${fixedNote}
+    ${mainBlock}
+    ${shapes}
+    ${altBlock}
+    ${more}
 
     <section class="sp-next">
       <div class="sp-includes">
