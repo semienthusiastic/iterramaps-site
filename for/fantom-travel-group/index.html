@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- EDIT 1 of 2: the page title and link preview (what shows when the link is pasted into email, Slack or WhatsApp) -->
+<title>Your tour in motion: a sample for Fantom Travel Group · Iterra Maps</title>
+<meta property="og:title" content="Your tour in motion: a sample for Fantom Travel Group">
+<meta property="og:description" content="An animated route map of part of the Legacy Lives On tour of Alabama, Montgomery to Birmingham, made by Iterra Maps.">
+<meta property="og:image" content="https://iterramaps.com/for/fantom-travel-group/poster.jpg">
+<!-- keep this page out of Google -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0e1b24">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../sample-page.css">
+
+<!-- EDIT 2 of 2: everything else on the page comes from here -->
+<script>
+window.SAMPLE = {
+  company: "Fantom Travel Group",
+  firstName: "Wilma",
+  tour: "Legacy Lives On",
+  intro: "Here's part of your Alabama tour: Montgomery, where the 1965 march ended, then west along the march route on US 80 to the Edmund Pettus Bridge in Selma, and north to Birmingham's Civil Rights District. It's on a vintage-style map in your magenta, with your logo.",
+  accent: "#cc0a89",                       // magenta, from the Fantom Travel Group logo
+  logo: "logo.png",                        // the FTG stamp logo on a white badge
+  media: "https://media.iterramaps.com/samples/fantom-travel-group/",
+  videos: [
+    { src: "wide.mp4",     web: "wide.web.mp4",     aspect: "16:9", label: "Widescreen, for your website, YouTube and traveler emails", poster: "poster.jpg",          file: "fantom-travel-group-legacy-lives-on-16x9.mp4" },
+    { src: "vertical.mp4", web: "vertical.web.mp4", aspect: "9:16", label: "Vertical, for Instagram, Reels and Stories",                poster: "poster-vertical.jpg", file: "fantom-travel-group-legacy-lives-on-9x16.mp4" },
+    { src: "square.mp4",   web: "square.web.mp4",   aspect: "1:1",  label: "Square, for Facebook and email newsletters",                poster: "poster-square.jpg",   file: "fantom-travel-group-legacy-lives-on-1x1.mp4" },
+  ],
+  mode: "feedback",
+  note: "This is one part of the tour. The whole trip, from Oxon Hill to Mobile, Tuskegee, Montgomery, Selma and Birmingham, can be made the same way, and so can your other tours, in whatever look, colors and wording suit you. If it isn't for you, a quick word on why would still help us. The video is yours to keep either way.",
+  offer: "",
+  from: "Patrick",
+  email: "hello@iterramaps.com",
+};
+</script>
+</head>
+<body>
+<noscript><p style="padding:24px">This page needs JavaScript to show the videos. You can email <a href="mailto:hello@iterramaps.com">hello@iterramaps.com</a> for a direct link.</p></noscript>
+<div id="sample-page"></div>
+<script src="../sample-page.js" defer></script>
+</body>
+</html>
