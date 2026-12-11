@@ -5,14 +5,15 @@
   const S = Object.assign({
     company: "your company", firstName: "", tour: "your tour", intro: "", accent: "#0b7a75", logo: "", media: "",
     videos: [], offer: "", from: "Patrick", email: "hello@iterramaps.com",
-    mode: "feedback",   // "feedback": ask for their opinion (no prices); "sale": show the offer and pricing
+    mode: "feedback",   // "feedback": ask for their opinion (no prices); "sale": show the offer and pricing; "review": a paid first version (approve or ask for changes; web-quality copies only)
     note: "",         // feedback mode: text above the feedback button ("" = standard text)
     look: "",         // name of the main look, e.g. "Relief, in your colors"
     alt: null,        // optional second look for contrast: { name: "Midnight", videos: [ one widescreen video ] }
   }, window.SAMPLE || {});
-  S.note = S.note || "We’re getting Iterra Maps ready for the 2027 season and asking a few tour operators for honest feedback first. The video is yours to keep and use, whatever you think of it.";
+  S.note = S.note || (S.mode === "review" ? "" : "We’re getting Iterra Maps ready for the 2027 season and asking a few tour operators for honest feedback first. The video is yours to keep and use, whatever you think of it.");
   // what a finished video includes: sales wording only on "sale" pages
-  S.includes = S.includes || (S.mode === "sale" ? [
+  const review = S.mode === "review";
+  S.includes = S.includes || (review ? [] : S.mode === "sale" ? [
     "Every stop on the itinerary, on the real roads, trails and sea crossings",
     "Your logo and route colors",
     "Widescreen, vertical and square versions, up to 4K",
@@ -52,14 +53,21 @@
     ? `<img class="sp-logo" src="${esc(S.logo)}" alt="${esc(S.company)}">`
     : `<strong class="sp-client-name">${esc(S.company)}</strong>`;
 
-  const feedback = S.mode !== "sale";
-  const subject = feedback ? `Feedback: ${S.tour} (${S.company})` : S.ask ? `Route videos for ${S.company}` : `Full reel: ${S.tour} (${S.company})`;
+  const feedback = S.mode !== "sale" && !review;
+  const subject = review ? `Approved: ${S.tour}` : feedback ? `Feedback: ${S.tour} (${S.company})` : S.ask ? `Route videos for ${S.company}` : `Full reel: ${S.tour} (${S.company})`;
   const body = feedback ? `Hi ${S.from},\n\nThanks for the sample. Here's what we think:\n\n`
     : S.ask ? `Hi ${S.from},\n\nThanks for the samples. We'd like to talk about videos for ${S.tour}.\n\n` : `Hi ${S.from},\n\nThanks for the sample. We'd like to talk about the full reel for ${S.tour}.\n\n`;
-  const mailto = `mailto:${S.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  const mailto = `mailto:${S.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(review ? `Hi ${S.from},\n\nThe video looks good. Please go ahead and finish it.\n\n` : body)}`;
+  const changesMail = `mailto:${S.email}?subject=${encodeURIComponent(`Changes: ${S.tour}`)}&body=${encodeURIComponent(`Hi ${S.from},\n\nHere's what we'd like changed:\n\n- \n`)}`;
   // feedback form on the main site, with this prospect's details filled in
   const formUrl = "../../feedback.html?" + new URLSearchParams({ company: S.company, tour: S.tour, page: location.href.split(/[?#]/)[0] });
-  const cta = feedback ? `
+  const cta = review ? `
+        <h2>Happy with it?</h2>
+        <p>${esc(S.note || "If it’s right, tell us and we’ll send the invoice for the second half, then the full-quality files as soon as it’s paid. If anything should change, tell us what: one round of changes is included.")}</p>
+        <div class="sp-buttons">
+          <a class="btn btn-primary" href="${esc(mailto)}">${MAIL}It’s good, finish it</a>
+          <a class="btn btn-outline" href="${esc(changesMail)}">${PEN}Ask for changes</a>
+        </div>` : feedback ? `
         <h2>What do you think?</h2>
         <p>${esc(S.note)}</p>
         <div class="sp-buttons">
@@ -97,16 +105,16 @@
       <figcaption>${shapeName}${label}
         <span class="sp-actions">
           <button type="button" class="sp-fs" data-i="${i}">${FS}<span>Watch full screen</span></button>
-          <a class="sp-dl" href="${esc(v.src)}" download="${esc(file)}" data-i="${i}">${DL}<span>Download HD file</span></a>
+          ${review ? "" : `<a class="sp-dl" href="${esc(v.src)}" download="${esc(file)}" data-i="${i}">${DL}<span>Download HD file</span></a>`}
         </span>
-        <span class="sp-quality">The download is the full-quality file: <b class="sp-res">the full-resolution video</b>.</span></figcaption>
+        ${review ? `<span class="sp-quality">Review copy, at web quality. The full-quality files come with the finished video.</span>` : `<span class="sp-quality">The download is the full-quality file: <b class="sp-res">the full-resolution video</b>.</span>`}</figcaption>
     </figure>`;
   };
   const vids = prep(S.videos);
   const mainV = vids.find(v => ratio(v.aspect) > 1.2) || vids[0];
   const others = vids.filter(v => v !== mainV);
   const altV = S.alt ? prep(S.alt.videos)[0] : null;
-  const fixedNote = `<aside class="sp-fixed">${PEN}<p><strong>Nothing here is fixed.</strong> ${altV ? "These looks are just our suggestions" : "This look is just our suggestion"}. Colors, fonts, map style, icons and wording can all change.</p></aside>`;
+  const fixedNote = review ? `<aside class="sp-fixed">${PEN}<p><strong>One round of changes is included.</strong> Stops, wording, colors, timing: tell us anything you’d like different.</p></aside>` : `<aside class="sp-fixed">${PEN}<p><strong>Nothing here is fixed.</strong> ${altV ? "These looks are just our suggestions" : "This look is just our suggestion"}. Colors, fonts, map style, icons and wording can all change.</p></aside>`;
   const mainBlock = mainV ? `
     <section class="sp-main" aria-label="${altV ? "Your look" : "Your sample"}">
       
@@ -152,13 +160,13 @@
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="../../" aria-label="Iterra Maps home">${LOGO}<span class="brand-name">Iterra <span>Maps</span></span></a>
-      <p class="sp-for"><span>Sample made for</span> ${client}</p>
+      <p class="sp-for"><span>${review ? "Made for" : "Sample made for"}</span> ${client}</p>
     </div>
   </header>
   <main id="main" class="wrap sp">
     <section class="sp-hero">
-      <div class="sp-hero-title"><p class="eyebrow">Free sample</p>
-      <h1>${greeting}<em>${esc(S.tour)}</em> in motion.</h1></div>
+      <div class="sp-hero-title"><p class="eyebrow">${review ? "First version" : "Free sample"}</p>
+      <h1>${review ? `${S.firstName ? `Hi ${esc(S.firstName)}, here’s ` : "Here’s "}the first version of <em>${esc(S.tour)}</em>.` : `${greeting}<em>${esc(S.tour)}</em> in motion.`}</h1></div>
       ${altV ? `<div class="sp-look-head"><span class="sp-badge">${STAR}Your look</span>${S.look ? `<h2>${esc(S.look)}</h2>` : ""}</div>` : ""}
       <div class="sp-hero-side"><p class="lead">${intro}</p>${fixedNote}</div>
     </section>
@@ -170,7 +178,7 @@
 
     <section class="sp-next">
       <div class="sp-includes">
-        <h2>${feedback ? "What a finished version would include" : S.ask ? "What every video includes" : "What the full reel includes"}</h2>
+        <h2>${review ? "Your order" : feedback ? "What a finished version would include" : S.ask ? "What every video includes" : "What the full reel includes"}</h2>
         <ul>${S.includes.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
       </div>
       <div class="sp-cta">${cta}
@@ -178,7 +186,7 @@
       </div>
     </section>
 
-    <p class="small sp-private">This page was made for ${esc(S.company)}. It isn’t listed on the site or in search engines, so only people you share the link with will find it. You’re welcome to share the sample with your team.</p>
+    <p class="small sp-private">This page was made for ${esc(S.company)}. It isn’t listed on the site or in search engines, so only people you share the link with will find it. You’re welcome to share ${review ? "it" : "the sample"} with your team.</p>
   </main>
   <footer class="site-footer">
     <div class="wrap">
@@ -196,7 +204,7 @@
     const v = fig.querySelector("video");
     v.addEventListener("error", () => {
       if (v.dataset.full && v.getAttribute("src") !== v.dataset.full) { v.src = v.dataset.full; return; } // web copy not uploaded yet: play the full file
-      v.hidden = true; fig.querySelector(".sp-missing").hidden = false; fig.querySelector(".sp-dl").hidden = true; fig.querySelector(".sp-fs").hidden = true; fig.querySelector(".sp-quality").hidden = true;
+      v.hidden = true; fig.querySelector(".sp-missing").hidden = false; const dl = fig.querySelector(".sp-dl"); if (dl) dl.hidden = true; fig.querySelector(".sp-fs").hidden = true; fig.querySelector(".sp-quality").hidden = true;
       console.warn(`Sample page: couldn't load ${v.getAttribute("src")}`);
     });
     // only one video plays at a time
@@ -221,7 +229,7 @@
     const resLabel = () => {
       const w = v.videoWidth, h = v.videoHeight; if (!w || !h) return;
       const m = Math.min(w, h), name = m >= 2160 ? "4K" : m >= 1440 ? "Quad HD" : m >= 1080 ? "Full HD" : m >= 720 ? "HD" : "";
-      fig.querySelector(".sp-res").textContent = `${name ? name + ", " : ""}${w} × ${h} pixels`;
+      const res = fig.querySelector(".sp-res"); if (res) res.textContent = `${name ? name + ", " : ""}${w} × ${h} pixels`;
     };
     v.addEventListener("loadedmetadata", resLabel); resLabel();
     const toFull = () => { // the full-quality file, from the start
@@ -231,10 +239,10 @@
     btn.addEventListener("click", () => {
       const req = v.requestFullscreen || v.webkitRequestFullscreen;
       if (req) {
-        Promise.resolve(req.call(v)).then(toFull).catch(() => window.open(dl.href, "_blank", "noopener"));
+        Promise.resolve(req.call(v)).then(toFull).catch(() => window.open(dl ? dl.href : v.currentSrc, "_blank", "noopener"));
       } else if (v.webkitEnterFullscreen) { // iPhone: its own player, with the preview file (switching files would close it)
-        try { v.currentTime = 0; v.play().catch(() => {}); v.webkitEnterFullscreen(); } catch { window.open(dl.href, "_blank", "noopener"); }
-      } else window.open(dl.href, "_blank", "noopener");
+        try { v.currentTime = 0; v.play().catch(() => {}); v.webkitEnterFullscreen(); } catch { window.open(dl ? dl.href : v.currentSrc, "_blank", "noopener"); }
+      } else window.open(dl ? dl.href : v.currentSrc, "_blank", "noopener");
       if (typeof window.gtag === "function") window.gtag("event", "sample_video_fullscreen_button", { company: S.company, tour: S.tour, video: dl.getAttribute("href") || "" });
     });
   });
