@@ -165,8 +165,8 @@
   </header>
   <main id="main" class="wrap sp">
     <section class="sp-hero">
-      <div class="sp-hero-title"><p class="eyebrow">${review ? "First version" : "Free sample"}</p>
-      <h1>${review ? `${S.firstName ? `Hi ${esc(S.firstName)}, here’s ` : "Here’s "}the first version of <em>${esc(S.tour)}</em>.` : `${greeting}<em>${esc(S.tour)}</em> in motion.`}</h1></div>
+      <div class="sp-hero-title"><p class="eyebrow">${review ? esc(S.version || "First version") : "Free sample"}</p>
+      <h1>${review ? `${S.firstName ? `Hi ${esc(S.firstName)}, here’s ` : "Here’s "}the ${esc((S.version || "First version").toLowerCase())} of <em>${esc(S.tour)}</em>.` : `${greeting}<em>${esc(S.tour)}</em> in motion.`}</h1></div>
       ${altV ? `<div class="sp-look-head"><span class="sp-badge">${STAR}Your look</span>${S.look ? `<h2>${esc(S.look)}</h2>` : ""}</div>` : ""}
       <div class="sp-hero-side"><p class="lead">${intro}</p>${fixedNote}</div>
     </section>
