@@ -10,8 +10,9 @@
     look: "",         // name of the main look, e.g. "Relief, in your colors"
     alt: null,        // optional second look for contrast: { name: "Midnight", videos: [ one widescreen video ] }
   }, window.SAMPLE || {});
-  S.note = S.note || (S.mode === "review" ? "" : "We’re getting Iterra Maps ready for the 2027 season and asking a few tour operators for honest feedback first. The video is yours to keep and use, whatever you think of it.");
+  S.note = S.note || (S.mode === "review" || S.mode === "showcase" ? "" : "We’re getting Iterra Maps ready for the 2027 season and asking a few tour operators for honest feedback first. The video is yours to keep and use, whatever you think of it.");
   // what a finished video includes: sales wording only on "sale" pages
+  const showcase = S.mode === "showcase"; // a finished client video shown to people the client introduced: no downloads, an offer of a free sample
   const review = S.mode === "review", delivered = review && !!S.delivered; // delivered: paid in full, with download buttons for the finished files
   S.includes = S.includes || (review ? [] : S.mode === "sale" ? [
     "Every stop on the itinerary, on the real roads, trails and sea crossings",
@@ -53,7 +54,7 @@
     ? `<img class="sp-logo" src="${esc(S.logo)}" alt="${esc(S.company)}">`
     : `<strong class="sp-client-name">${esc(S.company)}</strong>`;
 
-  const feedback = S.mode !== "sale" && !review;
+  const feedback = S.mode !== "sale" && !review && !showcase;
   const subject = review ? `Approved: ${S.tour}` : feedback ? `Feedback: ${S.tour} (${S.company})` : S.ask ? `Route videos for ${S.company}` : `Full reel: ${S.tour} (${S.company})`;
   const body = feedback ? `Hi ${S.from},\n\nThanks for the sample. Here's what we think:\n\n`
     : S.ask ? `Hi ${S.from},\n\nThanks for the samples. We'd like to talk about videos for ${S.tour}.\n\n` : `Hi ${S.from},\n\nThanks for the sample. We'd like to talk about the full reel for ${S.tour}.\n\n`;
@@ -61,7 +62,10 @@
   const changesMail = `mailto:${S.email}?subject=${encodeURIComponent(`Changes: ${S.tour}`)}&body=${encodeURIComponent(`Hi ${S.from},\n\nHere's what we'd like changed:\n\n- \n`)}`;
   // feedback form on the main site, with this prospect's details filled in
   const formUrl = "../../feedback.html?" + new URLSearchParams({ company: S.company, tour: S.tour, page: location.href.split(/[?#]/)[0] });
-  const cta = delivered ? `
+  const cta = showcase ? `
+        <h2>Would you like one for your event?</h2>
+        <p>${esc(S.note || "Send us a link to your route or itinerary, and we’ll make a free sample of one day, usually within two or three business days, with no cost or obligation.")}</p>
+        <div class="sp-buttons"><a class="btn btn-primary" href="mailto:${esc(S.email)}?subject=${encodeURIComponent("Free sample, please")}&body=${encodeURIComponent(`Hi ${S.from},\n\nHere's a link to our route or itinerary:\n\n`)}">${MAIL}Ask for a free sample</a></div>` : delivered ? `
         <h2>Thank you!</h2>
         <p>${esc(S.note || "Your videos are ready to download above. If you have any questions, or want another route made, just reply to our email.")}</p>
         <div class="sp-buttons"><a class="btn btn-primary" href="mailto:${esc(S.email)}">${MAIL}Email us</a></div>` : review ? `
@@ -108,16 +112,16 @@
       <figcaption>${shapeName}${label}
         <span class="sp-actions">
           <button type="button" class="sp-fs" data-i="${i}">${FS}<span>Watch full screen</span></button>
-          ${delivered && v.files ? v.files.map(f => `<a class="sp-dl" href="${esc(videoUrl(f.src))}" download="${esc(f.file)}" data-i="${i}" data-label="Download ${esc(f.label)}">${DL}<span>Download ${esc(f.label)}</span></a>`).join("") : review ? "" : `<a class="sp-dl" href="${esc(v.src)}" download="${esc(file)}" data-i="${i}">${DL}<span>Download HD file</span></a>`}
+          ${delivered && v.files ? v.files.map(f => `<a class="sp-dl" href="${esc(videoUrl(f.src))}" download="${esc(f.file)}" data-i="${i}" data-label="Download ${esc(f.label)}">${DL}<span>Download ${esc(f.label)}</span></a>`).join("") : review || showcase ? "" : `<a class="sp-dl" href="${esc(v.src)}" download="${esc(file)}" data-i="${i}">${DL}<span>Download HD file</span></a>`}
         </span>
-        ${delivered ? `<span class="sp-quality">${esc(v.quality || "The downloads are the full-quality files.")}</span>` : review ? `<span class="sp-quality">Review copy, at web quality. The full-quality files come with the finished video.</span>` : `<span class="sp-quality">The download is the full-quality file: <b class="sp-res">the full-resolution video</b>.</span>`}</figcaption>
+        ${delivered ? `<span class="sp-quality">${esc(v.quality || "The downloads are the full-quality files.")}</span>` : showcase ? `<span class="sp-quality">Shown here at web quality. Clients get the full-quality files in HD and 4K.</span>` : review ? `<span class="sp-quality">Review copy, at web quality. The full-quality files come with the finished video.</span>` : `<span class="sp-quality">The download is the full-quality file: <b class="sp-res">the full-resolution video</b>.</span>`}</figcaption>
     </figure>`;
   };
   const vids = prep(S.videos);
   const mainV = vids.find(v => ratio(v.aspect) > 1.2) || vids[0];
   const others = vids.filter(v => v !== mainV);
   const altV = S.alt ? prep(S.alt.videos)[0] : null;
-  const fixedNote = delivered ? `<aside class="sp-fixed">${PEN}<p><strong>Paid in full. Thank you!</strong> The videos are yours to use on your website, YouTube, social media and emails.</p></aside>` : review ? `<aside class="sp-fixed">${PEN}<p><strong>One round of changes is included.</strong> Stops, wording, colors, timing: tell us anything you’d like different.</p></aside>` : `<aside class="sp-fixed">${PEN}<p><strong>Nothing here is fixed.</strong> ${altV ? "These looks are just our suggestions" : "This look is just our suggestion"}. Colors, fonts, map style, icons and wording can all change.</p></aside>`;
+  const fixedNote = showcase ? `<aside class="sp-fixed">${PEN}<p><strong>Want one for your event?</strong> We’ll make a free sample of one day of your route, with no cost or obligation.</p></aside>` : delivered ? `<aside class="sp-fixed">${PEN}<p><strong>Paid in full. Thank you!</strong> The videos are yours to use on your website, YouTube, social media and emails.</p></aside>` : review ? `<aside class="sp-fixed">${PEN}<p><strong>One round of changes is included.</strong> Stops, wording, colors, timing: tell us anything you’d like different.</p></aside>` : `<aside class="sp-fixed">${PEN}<p><strong>Nothing here is fixed.</strong> ${altV ? "These looks are just our suggestions" : "This look is just our suggestion"}. Colors, fonts, map style, icons and wording can all change.</p></aside>`;
   const mainBlock = mainV ? `
     <section class="sp-main" aria-label="${altV ? "Your look" : "Your sample"}">
       
@@ -163,13 +167,13 @@
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="../../" aria-label="Iterra Maps home">${LOGO}<span class="brand-name">Iterra <span>Maps</span></span></a>
-      <p class="sp-for"><span>${review ? "Made for" : "Sample made for"}</span> ${client}</p>
+      <p class="sp-for"><span>${review || showcase ? "Made for" : "Sample made for"}</span> ${client}</p>
     </div>
   </header>
   <main id="main" class="wrap sp">
     <section class="sp-hero">
-      <div class="sp-hero-title"><p class="eyebrow">${review ? esc(S.version || "First version") : "Free sample"}</p>
-      <h1>${delivered ? `${S.firstName ? `Hi ${esc(S.firstName)}, here’s ` : "Here’s "}your finished video: <em>${esc(S.tour)}</em>.` : review ? `${S.firstName ? `Hi ${esc(S.firstName)}, here’s ` : "Here’s "}the ${esc((S.version || "First version").toLowerCase())} of <em>${esc(S.tour)}</em>.` : `${greeting}<em>${esc(S.tour)}</em> in motion.`}</h1></div>
+      <div class="sp-hero-title"><p class="eyebrow">${showcase ? esc(S.eyebrow || `Made for ${S.company}`) : review ? esc(S.version || "First version") : "Free sample"}</p>
+      <h1>${showcase ? `${esc(S.headline || S.tour)}` : delivered ? `${S.firstName ? `Hi ${esc(S.firstName)}, here’s ` : "Here’s "}your finished video: <em>${esc(S.tour)}</em>.` : review ? `${S.firstName ? `Hi ${esc(S.firstName)}, here’s ` : "Here’s "}the ${esc((S.version || "First version").toLowerCase())} of <em>${esc(S.tour)}</em>.` : `${greeting}<em>${esc(S.tour)}</em> in motion.`}</h1></div>
       ${altV ? `<div class="sp-look-head"><span class="sp-badge">${STAR}Your look</span>${S.look ? `<h2>${esc(S.look)}</h2>` : ""}</div>` : ""}
       <div class="sp-hero-side"><p class="lead">${intro}</p>${fixedNote}</div>
     </section>
@@ -181,7 +185,7 @@
 
     <section class="sp-next">
       <div class="sp-includes">
-        <h2>${review ? "Your order" : feedback ? "What a finished version would include" : S.ask ? "What every video includes" : "What the full reel includes"}</h2>
+        <h2>${showcase ? "What every video includes" : review ? "Your order" : feedback ? "What a finished version would include" : S.ask ? "What every video includes" : "What the full reel includes"}</h2>
         <ul>${S.includes.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
       </div>
       <div class="sp-cta">${cta}
@@ -189,7 +193,7 @@
       </div>
     </section>
 
-    <p class="small sp-private">This page was made for ${esc(S.company)}. It isn’t listed on the site or in search engines, so only people you share the link with will find it. You’re welcome to share ${review ? "it" : "the sample"} with your team.</p>
+    <p class="small sp-private">${showcase ? `This page shows a video we made for ${esc(S.company)}, shared with people they introduced us to. It isn’t listed on the site or in search engines.` : `This page was made for ${esc(S.company)}. It isn’t listed on the site or in search engines, so only people you share the link with will find it. You’re welcome to share ${review ? "it" : "the sample"} with your team.`}</p>
   </main>
   <footer class="site-footer">
     <div class="wrap">
