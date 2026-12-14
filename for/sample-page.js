@@ -202,6 +202,14 @@
     </div>
   </footer>`;
 
+  // uk: true in a page's settings switches the page's own wording to UK spelling (UK, Irish, NZ clients)
+  if (S.uk) {
+    document.documentElement.lang = "en-GB";
+    const swap = t => t.replace(/\bcolors\b/g, "colours").replace(/\bcolor\b/g, "colour").replace(/\bColors\b/g, "Colours").replace(/business days/g, "working days");
+    const tw = document.createTreeWalker(document.getElementById("sample-page"), NodeFilter.SHOW_TEXT);
+    for (let n = tw.nextNode(); n; n = tw.nextNode()) { const v = swap(n.nodeValue); if (v !== n.nodeValue) n.nodeValue = v; }
+  }
+
   // logo that fails to load: show the name instead
   const logo = document.querySelector(".sp-logo");
   logo?.addEventListener("error", () => { logo.outerHTML = `<strong class="sp-client-name">${esc(S.company)}</strong>`; });
