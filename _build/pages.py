@@ -1,6 +1,7 @@
 # Page bodies for the new and rebuilt pages.
 from core import *
 exec(open(LEG + 'helpers.py').read().split('MADE_FOR =')[0].replace("SITE = '/home/claude/site-work/'", "SITE = LEG"))   # journey helpers: ico, ICONS, bridge, stop, dest, journey, itin
+from core import faq_html   # the older helpers above bring their own, which shows price markup as raw code
 ICONS['gauge'] = '<path d="M4 12a8 8 0 1 1 16 0"/><path d="m12 12 4-4"/><path d="M8 18h8"/>'
 ICONS['flag'] = '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>'
 def cards(items): return '<ul class="pg-grid">' + ''.join(f'<li class="pg-card"><h3>{ico(k, i % 3)}{e(h)}</h3><p>{e(p)}</p></li>' for i, (k, h, p) in enumerate(items)) + '</ul>'
@@ -62,6 +63,8 @@ def plans(h='h3'):
           <a class="btn btn-outline" href="{MAILQ}">Email us for a quote</a>
         </div>
       </div>'''
+# the deposit promise, right under the prices on Home and Pricing (27 Dec)
+GUAR = '''<div class="guar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8.3-7 10-4-1.7-7-5-7-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><div><p class="guar-h">Your deposit back if we can’t get it right</p><p>You pay 50% to start and 50% on delivery. If the first version misses the brief and the round of changes can’t put it right, we refund your 50% and you owe nothing more. <a href="/terms/">Terms</a></p></div></div>'''
 CUR = '<div class="cur-switch" role="group" aria-label="Show prices in"><button type="button" class="js-cur" data-cur="usd" aria-pressed="true">$ USD</button><button type="button" class="js-cur" data-cur="eur" aria-pressed="false">€ EUR</button></div>'
 EXTRAS = f'''<div class="extras">
         <h2 class="plans-head" id="extras-t">Short clips and extras</h2>
@@ -139,7 +142,7 @@ def home():
 
   <section class="section" aria-labelledby="sc-title">
     <div class="wrap">
-      <div class="sec-head"><p class="eyebrow">Showcase</p><h2 class="h2" id="sc-title">See it on your kind of trip.</h2><p class="lead">Eight films, each made for a different kind of travel business. The brands in them are made up. Your sample comes in your own.</p></div>
+      <div class="sec-head"><p class="eyebrow">Showcase</p><h2 class="h2" id="sc-title">See it on your kind of trip.</h2><p class="lead">{len(SHOWCASES)} films, from bike tours and charity rides to cruises, rail and road trips. The brands in them are made up. Your sample comes in your own.</p></div>
       <ul class="cards cards-compact">{''.join(sc_card(s) for s in SHOWCASES)}</ul>
       <p style="margin-top:28px"><a class="more-link" href="/showcase/">Open the showcase</a></p>
     </div>
@@ -169,6 +172,7 @@ def home():
       </div>
       <p class="lead" style="margin-top:12px">You pay per video. Every video comes in widescreen, vertical and square, up to 4K, in your logo and colours.</p>
       {plans()}
+      {GUAR}
       <p style="margin-top:28px"><a class="more-link" href="/pricing/">Short clips, extras and what’s included</a></p>
     </div>
   </section>
@@ -227,6 +231,7 @@ def pricing():
   <section class="section" style="padding-top:8px" aria-label="Prices">
     <div class="wrap">
       {plans('h2')}
+      {GUAR}
       {EXTRAS}
       <p class="small" style="margin-top:18px"><span data-usd="Prices in US dollars." data-eur="Prices in euro.">Prices in US dollars.</span> You can use the videos in your own marketing, on any channel, for as long as you like.</p>
     </div>
@@ -252,7 +257,6 @@ def pricing():
     <div class="wrap">
       <h2 class="h2" id="order-t" style="margin-bottom:28px">How ordering and payment work</h2>
 {ORDER_STEPS}
-      <p class="order-refund">If the first version misses the brief and the round of changes can’t put it right, we refund your 50% and you owe nothing more. <a href="/terms/">Terms</a></p>
     </div>
   </section>
   <section class="section" style="padding-top:0" aria-labelledby="pfaq-t">

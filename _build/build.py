@@ -50,8 +50,21 @@ def assets():
         open(f, 'w').write(s)
     s = us(open(OUT + 'feedback.html').read()).replace('We’re asking a few tour operators for honest opinions before we launch.', 'We’re asking a few tour operators for their honest opinions.'); open(OUT + 'feedback.html', 'w').write(s)
 
+def page_hash(s):
+    """What a visitor reads on the page itself: title, description and <main>, without file versions, so a change to the shared menu doesn't count."""
+    t = re.search(r'<title>.*?</title>', s, re.S)[0] + re.search(r'<meta name="description"[^>]*>', s)[0] + re.search(r'<main.*?</main>', s, re.S)[0]
+    return hashlib.md5(re.sub(r'\?v=[0-9a-f]+', '', t).encode()).hexdigest()[:12]
+
 def sitemap():
-    urls = ''.join(f'  <url><loc>{BASE}/{p}</loc><lastmod>{TODAY}</lastmod></url>\n' for p, ix in PAGES if ix)
+    # lastmod.json keeps, for each page, a mark of its content and the day that content last changed
+    known = json.load(open(HERE + 'lastmod.json')) if os.path.exists(HERE + 'lastmod.json') else {}
+    now = {}
+    for p, ix in PAGES:
+        if not ix: continue
+        h = page_hash(open(OUT + (p if p.endswith('.html') else p + 'index.html')).read())
+        now[p] = known[p] if known.get(p, [''])[0] == h else [h, TODAY]
+    json.dump(now, open(OUT + '_build/lastmod.json', 'w'), indent=1)
+    urls = ''.join(f'  <url><loc>{BASE}/{p}</loc><lastmod>{d}</lastmod></url>\n' for p, (h, d) in now.items())
     open(OUT + 'sitemap.xml', 'w').write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
     open(OUT + 'robots.txt', 'w').write(f'User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n')
 

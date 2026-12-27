@@ -150,9 +150,11 @@ US = [(r'\bcolour', 'color'), (r'\bColour', 'Color'), (r'\bworking day', 'busine
 def us(doc):
     for a, b in US: doc = re.sub(a, b, doc)
     return doc
+from meta import META   # page titles (60 characters or fewer) and descriptions (155 or fewer) as search results show them
 PAGES = []   # (url path, indexed?) for the sitemap and the link check
 def page(path, title, desc, body, cur='', index=True, og=None, ld=(), main_cls='', preload_img=None, lang='en-US'):
     """Write one page inside the shared head, header and footer. path: '' for home, 'pricing/' or 'sample.html'."""
+    title, desc = META.get(path, (title, desc))
     url = f'{BASE}/{path}'
     og = og or '/og-image.png'
     ogdim = '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n' if og == '/og-image.png' else ''

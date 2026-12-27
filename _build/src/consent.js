@@ -51,14 +51,17 @@
   .ck button{min-width:104px;min-height:44px;padding:0 18px;border-radius:999px;font:600 14.5px/1.2 inherit;font-family:inherit;cursor:pointer;border:1.5px solid #fff}
   .ck .ck-yes{background:#fff;color:#0e1b24}.ck .ck-no{background:transparent;color:#fff}
   .ck button:focus-visible,.ck a:focus-visible{outline:3px solid #ff5a36;outline-offset:2px}
-  @media (max-width:560px){.ck-b{flex:1 1 100%}.ck button{flex:1 1 0}}`;
+  .ck .ck-short{display:none}
+  @media (max-width:560px){.ck .ck-long{display:none}.ck .ck-short{display:inline}
+    .ck-in{flex-wrap:nowrap;padding:6px 12px;gap:10px}.ck p{flex:1 1 0;min-width:0;font-size:13px;line-height:1.35}
+    .ck button{min-width:0;padding:0 14px;font-size:14px}}`;
 
   function banner(fromLink) {
     if (document.querySelector(".ck")) return;
     if (!document.getElementById("ck-css")) { const st = document.createElement("style"); st.id = "ck-css"; st.textContent = css; document.head.appendChild(st); }
     const box = document.createElement("section");
     box.className = "ck"; box.setAttribute("aria-label", "Cookie choice");
-    box.innerHTML = `<div class="ck-in"><p>May we use Google Analytics cookies to count visits? They stay off unless you accept. <a href="/privacy.html#cookies">Privacy notice</a></p>
+    box.innerHTML = `<div class="ck-in"><p><span class="ck-long">May we use Google Analytics cookies to count visits? They stay off unless you accept.</span><span class="ck-short">Allow Google Analytics cookies?</span> <a href="/privacy.html#cookies">Privacy<span class="ck-long"> notice</span></a></p>
       <div class="ck-b"><button type="button" class="ck-no">Reject</button><button type="button" class="ck-yes">Accept</button></div></div>`;
     // first in the page, so a keyboard or screen reader reaches it before anything else; it is drawn along the bottom edge
     document.body.insertBefore(box, document.body.firstChild);
