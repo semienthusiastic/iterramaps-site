@@ -80,7 +80,7 @@ if (dlg) {
 }
 const players = [];
 (function videoPlayers() {
-  const vids = $$("main video");
+  const vids = $$("main video:not([data-loop])");   // the silent loops on the new home page look after themselves
   if (!vids.length) return;
   const auto = !reduceMotion && !saveData;
   const srcOf = v => (v.dataset.src || v.getAttribute("src") || "").split("#")[0];

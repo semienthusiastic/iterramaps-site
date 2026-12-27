@@ -5,7 +5,7 @@ from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import core
 from core import *
-import pages, pages2, pages3, pages4
+import pages, pages2, pages3, pages4, pages5
 TODAY = datetime.date.today().isoformat()
 
 def copy_static():
@@ -15,6 +15,7 @@ def copy_static():
     for f in ('CNAME', 'favicon.ico', 'favicon.svg', 'apple-touch-icon.png', 'og-image.png', 'DEPLOY.md', 'feedback.html', 'main.js', 'currency.js'): shutil.copy(LIVE + f, OUT + f)
     # private sample pages: carried over as they are, minus the practice page
     shutil.copytree(LIVE + 'for', OUT + 'for', ignore=shutil.ignore_patterns('test-k7q2'))
+    shutil.copytree(LIVE + 'media/home', OUT + 'media/home')   # the films on the new home page
     # the generator travels with the site (GitHub Pages does not publish folders that start with an underscore)
     shutil.copytree(HERE, OUT + '_build', ignore=shutil.ignore_patterns('__pycache__'))
 
@@ -40,6 +41,7 @@ def assets():
     css = open(LEG + 'styles.css').read().replace('url(fonts/', 'url(/fonts/') + '\n' + open(LEG + 'pages.css').read() + open(SRC + 'new.css').read()
     open(OUT + 'assets/site.css', 'w').write(css)
     shutil.copy(SRC + 'site.js', OUT + 'assets/site.js'); shutil.copy(SRC + 'consent.js', OUT + 'consent.js')
+    for f in ('home.css', 'home.js'): shutil.copy(SRC + f, OUT + 'assets/' + f)
     # the private sample pages keep the earlier stylesheet, with the darker coral so small text and buttons pass contrast
     open(OUT + 'styles.css', 'w').write(open(LEG + 'styles.css').read().replace('--route-text: #d23b1c;   /* coral that carries white text (4.6:1) */', '--route-text: #bf3415;   /* coral that carries white text (5.6:1) */').replace('.btn-primary:hover { background: #b9321a;', '.btn-primary:hover { background: #a02a10;'))
     s = open(OUT + 'for/sample-page.css').read().replace('.sp-time { font-weight: 400; opacity: .85; }', '.sp-time { font-weight: 400; }'); open(OUT + 'for/sample-page.css', 'w').write(s)
@@ -95,6 +97,7 @@ if __name__ == '__main__':
     for p in ('made-for/cycling-tours/', 'made-for/motorcoach-tours/'): pages2.carry(p, 'made-for', 'madefor')
     for p in ('showcase/alaska-inside-passage/', 'showcase/napa-and-sonoma-by-bike/', 'showcase/one-route-many-looks/', 'showcase/texas-hill-country-charity-ride/'): pages2.carry(p, 'showcase', 'showcase')
     pages2.carry_privacy()
+    pages5.home_preview()
     sitemap(); check()
     tot = sum(os.path.getsize(f) for f in glob.glob(OUT + '**/*', recursive=True) if os.path.isfile(f))
     print('site size', round(tot / 1e6, 1), 'MB; site.css', os.path.getsize(OUT + 'assets/site.css') // 1024, 'KB; site.js', os.path.getsize(OUT + 'assets/site.js') // 1024, 'KB')
