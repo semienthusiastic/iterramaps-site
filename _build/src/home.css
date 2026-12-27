@@ -1,6 +1,6 @@
 /* Iterra Maps: the new look (Dec 2026). Used by the new home page; written so the rest of the site can move over to it. */
 @font-face { font-family: Archivo; src: url(/fonts/archivo-home.woff2) format("woff2"); font-weight: 400 850; font-stretch: 100% 118%; font-display: swap; }
-:root { --bg: #07120e; --panel: #10211a; --text: #eef4ef; --soft: #c4d3ca; --quiet: #a9beb2; --coral: #ff5a36; --on-coral: #1a0a03; --line: #33473d; --pad: clamp(20px, 4vw, 56px);
+:root { --bg: #07120e; --panel: #10211a; --band: #132c21; --text: #eef4ef; --soft: #c4d3ca; --quiet: #a9beb2; --coral: #ff5a36; --on-coral: #1a0a03; --line: #33473d; --pad: clamp(20px, 4vw, 56px);
   --trips: #1fc9cc; --events: #ff5a36; --stories: #f2c14e; --family: #c9b6ff; }
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
@@ -19,6 +19,7 @@ a { color: #ff8a6e; text-underline-offset: 3px; } a:hover { color: #ffc3a6; }
 .btn-line { background: rgba(4, 12, 9, .55); border-color: #fff; color: #fff; } .btn-line:hover { background: #fff; color: #07120e; }
 .h2 { font-size: clamp(32px, 4.4vw, 62px); line-height: 1.02; font-weight: 800; font-stretch: 114%; letter-spacing: -.02em; text-wrap: balance; }
 .sec { padding-top: clamp(72px, 8.6vw, 124px); }
+.band { margin-top: clamp(72px, 8.6vw, 124px); padding: clamp(64px, 7.4vw, 108px) 0; background: var(--band); }   /* a full-width strip in a slightly lighter green, to set a section apart */
 
 /* header, over the film */
 .hd { position: absolute; left: 0; right: 0; top: 0; z-index: 20; }
@@ -42,10 +43,10 @@ a { color: #ff8a6e; text-underline-offset: 3px; } a:hover { color: #ffc3a6; }
 .hero-film, .hero-film img, .hero-film video { position: absolute; inset: 0; width: 100%; height: 100%; }
 .hero-film img, .hero-film video { object-fit: cover; object-position: 66% 50%; } @media (max-width: 699px) { .hero-film img, .hero-film video { object-position: 50% 50%; } }
 .hero-film video { opacity: 0; transition: opacity .5s ease; } .hero-film video.on { opacity: 1; }
-.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(4, 12, 9, .62) 0, rgba(4, 12, 9, 0) 170px), linear-gradient(0deg, rgba(4, 12, 9, .9) 0, rgba(4, 12, 9, .72) 200px, rgba(4, 12, 9, 0) 520px); pointer-events: none; }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(4, 12, 9, .62) 0, rgba(4, 12, 9, 0) 170px), linear-gradient(0deg, rgba(4, 12, 9, .9) 0, rgba(4, 12, 9, .72) 220px, rgba(4, 12, 9, 0) 640px); pointer-events: none; }
 .hero-in { position: relative; z-index: 2; width: 100%; padding-top: 190px; padding-bottom: 44px; }
-.hero h1 { font-size: clamp(50px, 5.5vw, 96px); line-height: 1; font-weight: 850; font-stretch: 118%; letter-spacing: -.03em; color: #fff; text-shadow: 0 2px 28px rgba(4, 12, 9, .45); white-space: nowrap; }
-@media (max-width: 699px) { .hero h1 { font-size: clamp(42px, 13.4vw, 76px); line-height: .96; } .hero h1 span { display: block; } .hero .row { gap: 10px; } .hero .row .btn { flex: 1 1 0; padding: 14px 8px; font-size: 17px; white-space: nowrap; } }
+.hero h1 { font-size: clamp(50px, 5.5vw, 96px); line-height: .97; font-weight: 850; font-stretch: 118%; letter-spacing: -.03em; color: #fff; text-shadow: 0 2px 28px rgba(4, 12, 9, .45); white-space: nowrap; } .hero h1 span, .hero-p span { display: block; }
+@media (max-width: 699px) { .hero h1 { font-size: clamp(42px, 13.4vw, 76px); line-height: .96; } .hero .row { gap: 10px; } .hero .row .btn { flex: 1 1 0; padding: 14px 8px; font-size: 17px; white-space: nowrap; } }
 .hero-p { max-width: 1100px; margin-top: 16px; font-size: clamp(18px, 1.5vw, 22px); line-height: 1.4; text-wrap: balance; color: #fff; text-shadow: 0 1px 14px rgba(4, 12, 9, .6); }
 .row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
 .now { position: absolute; z-index: 3; right: var(--pad); bottom: 44px; display: flex; align-items: stretch; gap: 6px; }

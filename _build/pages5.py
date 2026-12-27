@@ -100,7 +100,7 @@ def home_page(path, index, options=False):
       <video data-loop="{HM}hero2-wide.mp4" data-phone="{HM}hero2-phone.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
     <div class="hero-in wrap">
       <h1 id="h1"><span>Your route,</span> <span>animated.</span></h1>
-      <p class="hero-p">Map videos on the real roads, trails and sea routes. For tours, events, channels and family stories.</p>
+      <p class="hero-p"><span>Map videos on the real roads, trails and sea routes.</span> <span>For tours, events, channels and family stories.</span></p>
       <div class="row"><a class="btn" href="#start">Send your route</a><a class="btn btn-line" href="#videos">Watch the videos</a></div>
     </div>
     <div class="now"><p class="look" aria-hidden="true">Map style:<b data-looks="{e(json.dumps(LOOKS))}">3D terrain</b></p><button type="button" class="motion" hidden><svg viewBox="0 0 14 14" aria-hidden="true"><path fill="currentColor" d=""/></svg></button></div>
@@ -118,19 +118,19 @@ def home_page(path, index, options=False):
     {WAY_A()}
   </section>
 
-  <section class="sec wrap two" aria-labelledby="why-t">
+  <div class="band"><section class="wrap two" aria-labelledby="why-t">
     <h2 class="h2" id="why-t">Here’s what we do for you</h2>
     <dl><div>{ICONS3['route']}<dt>The real route</dt><dd>We trace the actual roads, trails, ferries and trains, then check every stop against your itinerary.</dd></div>
       <div>{ICONS3['look']}<dt>Your look</dt><dd>Your logo, colors and font, on a map style chosen to suit the journey.</dd></div>
       <div>{ICONS3['shape']}<dt>Every shape</dt><dd>Widescreen, vertical and square, up to 4K. One order covers your website, Reels and email.</dd></div></dl>
-  </section>
+  </section></div>
 
   <section class="sec wrap" id="videos" aria-labelledby="films-t">
     <div class="head"><h2 class="h2" id="films-t">Six to start with</h2><a href="/showcase/">See all {len(SHOWCASES)} videos</a></div>
     <ul class="films">{''.join(film_card(*f) for f in SIX)}</ul>
   </section>
 
-  <section class="sec wrap" id="price" aria-labelledby="price-t">
+  <div class="band" id="price"><section class="wrap" aria-labelledby="price-t">
     <div class="head"><h2 class="h2" id="price-t">One price per video</h2>{CUR}</div>
     <div class="prices">
       <div><strong>{usd('$179', '€169')}</strong><span class="d">One video, up to 90 seconds and 12 stops.</span></div>
@@ -139,7 +139,7 @@ def home_page(path, index, options=False):
       <div><strong>{usd('$79', '€79')}</strong><span class="d">A short clip of one day or one leg.</span></div>
     </div>
     <p class="prices-foot">Half to start, half on delivery. <a href="/pricing/">See everything that’s included</a></p>
-  </section>
+  </section></div>
 
   <section class="sec wrap faq" aria-labelledby="faq-t"><h2 class="h2" id="faq-t">Quick answers</h2><div>{''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in FAQ)}</div></section>
 
@@ -178,7 +178,7 @@ def home_page(path, index, options=False):
 </html>
 '''
     if options:   # the same head and scripts, with the four versions of the itinerary section in place of the page
-        ways = [('A', 'A route from one to the other', 'A plain page on the left, a video already playing on the right, and a route running between them. It makes sense at a glance, with nothing to press. This is the one on the preview page.', WAY_A),
+        ways = [('A', 'A route from one to the other', 'A plain page on the left, a video already playing on the right, and a route running between them. It makes sense at a glance, with nothing to press. This is the one Patrick chose.', WAY_A),
                 ('B', 'Slide it across', 'The itinerary covers the video, and people pull it aside themselves. It moves once by itself to show that it slides.', WAY_B),
                 ('C', 'The list comes alive', 'Each line of the itinerary lights up as the video reaches that day. People can press a day to jump to it.', WAY_C),
                 ('D', 'The page turns into the video', 'The itinerary fills the screen, a route draws itself across it, and the page becomes the video.', WAY_D)]
