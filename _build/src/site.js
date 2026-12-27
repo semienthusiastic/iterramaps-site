@@ -213,7 +213,7 @@ $$("[data-at]").forEach(b => b.addEventListener("click", () => {
     const f = ch.dataset.filter; let n = 0;
     chips.forEach(c => c.setAttribute("aria-pressed", String(c === ch)));
     cards.forEach(c => { const show = f === "all" || c.dataset.kind.split(" ").includes(f); c.hidden = !show; if (show) n++; });
-    if (status) status.textContent = `${n} ${n === 1 ? "film" : "films"} shown`;
+    if (status) status.textContent = `${n} ${n === 1 ? "video" : "videos"} shown`;
   }));
 })();
 
@@ -224,7 +224,7 @@ $$(".js-form").forEach(form => {
   const params = new URLSearchParams(location.search);
   $$("input[type=text][name], input[type=hidden][name]", form).forEach(f => { const v = params.get(f.name); if (v && !f.value) f.value = v.slice(0, 300); });
   const from = (document.referrer.match(/\/made-for\/([a-z-]+)\//) || [])[1];   // which audience page sent them
-  if (from) { const h = $("input[name=from_page]", form); if (h) h.value = from; }
+  if (from) { const h = $("input[name=from_page]", form); if (h && !h.value) h.value = from; }
   const mark = (f, msg) => {
     const id = f.id + "-err"; let m = document.getElementById(id);
     if (!msg) { f.removeAttribute("aria-invalid"); f.removeAttribute("aria-describedby"); if (m) m.remove(); return; }
@@ -268,5 +268,5 @@ $$(".js-form").forEach(form => {
   });
 });
 // clicks on the main call to action, for visitors who accepted analytics
-document.addEventListener("click", e => { const a = e.target.closest("a[href$='/sample.html'], a[href^='mailto:']"); if (a && typeof window.gtag === "function") window.gtag("event", "cta_click", { to: a.getAttribute("href").slice(0, 60), text: (a.textContent || "").trim().slice(0, 60) }); });
+document.addEventListener("click", e => { const a = e.target.closest("a[href$='/sample.html'], a[href='#start'], a[href^='mailto:']"); if (a && typeof window.gtag === "function") window.gtag("event", "cta_click", { to: a.getAttribute("href").slice(0, 60), text: (a.textContent || "").trim().slice(0, 60) }); });
 })();

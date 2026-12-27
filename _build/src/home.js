@@ -1,4 +1,4 @@
-/* Iterra Maps, new home page: the silent films. The opening film starts once the page has loaded; the four squares play while
+/* Iterra Maps: the silent loops. The opening one starts once the page has loaded; the four squares play while
    they are on screen. "Pause" stops them all and is remembered. Nothing plays for people who ask for less motion or save data. */
 (() => {
 "use strict";
@@ -32,20 +32,5 @@ if (look && hero) {
 }
 // itinerary into video: start the drawn line or the page turn when it comes into view
 const once = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { once.unobserve(e.target); e.target.dispatchEvent(new CustomEvent("seen")); } }), { threshold: .45 });
-document.querySelectorAll(".wayA, .wayD").forEach(w => { w.addEventListener("seen", () => w.classList.add("go")); once.observe(w); });
-document.querySelectorAll(".js-again").forEach(b => b.addEventListener("click", () => { const w = b.closest("section").querySelector(".wayD"); w.classList.remove("go"); void w.offsetWidth; w.classList.add("go"); }));
-document.querySelectorAll(".wayB").forEach(w => {
-  const inp = w.querySelector("input"), set = v => w.style.setProperty("--x", v + "%"); let mine = false;
-  inp.addEventListener("input", () => { mine = true; set(inp.value); });
-  w.addEventListener("seen", () => {   // one slow sweep shows that it moves
-    if (calm) return; const t0 = performance.now(), from = 96, to = 34;
-    const step = t => { if (mine) return; const k = Math.min(1, Math.max(0, (t - t0 - 500) / 1800)), z = k < .5 ? 2 * k * k : 1 - (2 - 2 * k) ** 2 / 2; inp.value = from + (to - from) * z; set(inp.value); if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step);
-  }); once.observe(w);
-});
-document.querySelectorAll(".wayC").forEach(w => {
-  const v = w.querySelector("video"), T = JSON.parse(w.dataset.days), li = [...w.querySelectorAll("li")];
-  const show = t => { const d = t >= T[4] ? 0 : T.findIndex((x, i) => t < T[i + 1]); li.forEach((x, i) => { x.classList.toggle("is-on", i === d); x.style.setProperty("--p", i === d && t < T[4] ? ((t - T[i]) / (T[i + 1] - T[i])).toFixed(3) : 0); }); };
-  v.addEventListener("timeupdate", () => show(v.currentTime));
-  li.forEach((x, i) => x.firstElementChild.addEventListener("click", () => { off = false; label(); play(v); const go = () => { v.currentTime = T[i] + .25; show(v.currentTime); }; v.readyState ? go() : v.addEventListener("loadedmetadata", go, { once: true }); }));
-});
+document.querySelectorAll(".wayA").forEach(w => { w.addEventListener("seen", () => w.classList.add("go")); once.observe(w); });
 })();

@@ -210,7 +210,7 @@ def new_showcases(dates):
         ('page', 'A card for each stage', "Each night's town can carry a card with the distance walked and what's there."),
         ('mountain', 'The climbs', 'An elevation profile can run along the bottom, so walkers see the hills before they book.'),
         ('lock', 'Your level of detail', 'Show the exact trail, a simplified line or simple curves from town to town.')],
-      '', ['A link to the holiday on your website, or the stage-by-stage itinerary', 'GPX files of the stages, if you have them', 'Your logo, and your brand colours if you have them'], dates.get('walking', '2026-11-01'))
+      '', ['A link to the tour on your website, or the stage-by-stage itinerary', 'GPX files of the stages, if you have them', 'Your logo, and your brand colours if you have them'], dates.get('walking', '2026-11-01'))
 
 # ---------------------------------------------------------------- pages carried over from the live site
 def carry(path, cur, kind):

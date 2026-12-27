@@ -5,7 +5,7 @@ from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import core
 from core import *
-import pages, pages2, pages3, pages4, pages5
+import pages, pages2, pages3, pages4, pages5, pages6
 TODAY = datetime.date.today().isoformat()
 
 def copy_static():
@@ -92,12 +92,13 @@ def check():
 if __name__ == '__main__':
     copy_static(); images(); assets()
     dates = json.load(open(HERE + 'dates.json'))
-    pages.home(); pages.pricing(); pages.how(); pages.sample(); pages.thanks(); pages.notfound(); pages.showcase_index(); pages.madefor_index(); pages.about(); pages.terms()
-    pages2.events(); pages2.new_showcases(dates); pages3.batch2_showcases(dates); pages4.batch3_showcases(dates)
-    for p in ('made-for/cycling-tours/', 'made-for/motorcoach-tours/'): pages2.carry(p, 'made-for', 'madefor')
-    for p in ('showcase/alaska-inside-passage/', 'showcase/napa-and-sonoma-by-bike/', 'showcase/one-route-many-looks/', 'showcase/texas-hill-country-charity-ride/'): pages2.carry(p, 'showcase', 'showcase')
-    pages2.carry_privacy()
-    pages5.home_preview()
+    if not pages6.LAUNCH:   # the site as it is now, until the new one is approved
+        pages.home(); pages.pricing(); pages.how(); pages.sample(); pages.thanks(); pages.notfound(); pages.showcase_index(); pages.madefor_index(); pages.about(); pages.terms()
+        pages2.events(); pages2.new_showcases(dates); pages3.batch2_showcases(dates); pages4.batch3_showcases(dates)
+        for p in ('made-for/cycling-tours/', 'made-for/motorcoach-tours/'): pages2.carry(p, 'made-for', 'madefor')
+        for p in ('showcase/alaska-inside-passage/', 'showcase/napa-and-sonoma-by-bike/', 'showcase/one-route-many-looks/', 'showcase/texas-hill-country-charity-ride/'): pages2.carry(p, 'showcase', 'showcase')
+        pages2.carry_privacy()
+    pages6.build(dates)
     sitemap(); check()
     tot = sum(os.path.getsize(f) for f in glob.glob(OUT + '**/*', recursive=True) if os.path.isfile(f))
     print('site size', round(tot / 1e6, 1), 'MB; site.css', os.path.getsize(OUT + 'assets/site.css') // 1024, 'KB; site.js', os.path.getsize(OUT + 'assets/site.js') // 1024, 'KB')
