@@ -987,11 +987,6 @@ body { padding-bottom: var(--ck-h, 0px); }
 .order-steps{margin:0;padding:0;list-style:none;counter-reset:os;display:grid;gap:14px;max-width:46em}
 .order-steps li{counter-increment:os;position:relative;padding-left:44px;font-size:17px;line-height:1.55}
 .order-steps li::before{content:counter(os);position:absolute;left:0;top:1px;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--on-ink);font:600 14px/30px var(--mono);text-align:center}
-.guar{margin-top:28px;display:flex;gap:18px;align-items:flex-start;padding:22px 24px;border:2px solid var(--ink);border-radius:16px;background:var(--surface)}
-.guar svg{flex:none;width:40px;height:40px;color:var(--route-text)}
-.guar p{margin:0;max-width:50em;font-size:17px;line-height:1.55}
-.guar .guar-h{margin:0 0 4px;font:700 22px/1.25 var(--display);letter-spacing:-.01em}
-@media (max-width:560px){.guar{padding:18px;gap:14px}.guar svg{width:32px;height:32px}.guar .guar-h{font-size:20px}.guar p{font-size:16px}}
 .about-short>*{max-width:46em}
 .about-short .h2{margin:10px 0 14px;text-wrap:balance}
 .about-mail{margin-left:12px}

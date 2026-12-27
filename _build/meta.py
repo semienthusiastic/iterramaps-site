@@ -3,7 +3,7 @@ META = {
  '': ('Iterra Maps: animated route map videos, made for you',
     'Send us a route and get a short animated map video of it, on the real roads, in your brand. For tours, rides and events. Free 15-second sample.'),
  'pricing/': ('Pricing: animated route map videos from $179 · Iterra Maps',
-    'Animated route map videos: $179 each, $159 for five or more, $139 for twenty or more. Short clips from $59. Free sample, and a deposit-back promise.'),
+    'Animated route map videos: $179 each, $159 for five or more, $139 for twenty or more. Short clips from $59. Free sample of your own route.'),
  'how-it-works/': ('How it works: from route to map video · Iterra Maps',
     'Send the route and your logo. We build the map video on the real roads, you ask for changes, and we deliver it in widescreen, vertical and square.'),
  'showcase/': ('Animated route map video examples · Iterra Maps',

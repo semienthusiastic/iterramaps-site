@@ -63,8 +63,6 @@ def plans(h='h3'):
           <a class="btn btn-outline" href="{MAILQ}">Email us for a quote</a>
         </div>
       </div>'''
-# the deposit promise, right under the prices on Home and Pricing (27 Dec)
-GUAR = '''<div class="guar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8.3-7 10-4-1.7-7-5-7-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><div><p class="guar-h">Your deposit back if we can’t get it right</p><p>You pay 50% to start and 50% on delivery. If the first version misses the brief and the round of changes can’t put it right, we refund your 50% and you owe nothing more. <a href="/terms/">Terms</a></p></div></div>'''
 CUR = '<div class="cur-switch" role="group" aria-label="Show prices in"><button type="button" class="js-cur" data-cur="usd" aria-pressed="true">$ USD</button><button type="button" class="js-cur" data-cur="eur" aria-pressed="false">€ EUR</button></div>'
 EXTRAS = f'''<div class="extras">
         <h2 class="plans-head" id="extras-t">Short clips and extras</h2>
@@ -172,7 +170,6 @@ def home():
       </div>
       <p class="lead" style="margin-top:12px">You pay per video. Every video comes in widescreen, vertical and square, up to 4K, in your logo and colours.</p>
       {plans()}
-      {GUAR}
       <p style="margin-top:28px"><a class="more-link" href="/pricing/">Short clips, extras and what’s included</a></p>
     </div>
   </section>
@@ -231,7 +228,6 @@ def pricing():
   <section class="section" style="padding-top:8px" aria-label="Prices">
     <div class="wrap">
       {plans('h2')}
-      {GUAR}
       {EXTRAS}
       <p class="small" style="margin-top:18px"><span data-usd="Prices in US dollars." data-eur="Prices in euro.">Prices in US dollars.</span> You can use the videos in your own marketing, on any channel, for as long as you like.</p>
     </div>
@@ -530,5 +526,5 @@ def terms():
     <h2>Law</h2>
     <p>These terms are governed by Irish law.</p>
   </article>'''
-    page('terms/', 'Terms · Iterra Maps', 'The terms for every Iterra Maps order: quotes, payment, refunds, using the videos and your material.',
+    page('terms/', 'Terms · Iterra Maps', 'The terms for every Iterra Maps order: quotes, payment, using the videos and your material.',
          body, cur='terms', main_cls='wrap', ld=[bc_ld([('Iterra Maps', ''), ('Terms', 'terms/')])])
