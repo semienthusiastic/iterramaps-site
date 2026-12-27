@@ -1,6 +1,6 @@
 /* Iterra Maps: the new look (Dec 2026). Used by the new home page; written so the rest of the site can move over to it. */
 @font-face { font-family: Archivo; src: url(/fonts/archivo-home.woff2) format("woff2"); font-weight: 400 850; font-stretch: 100% 118%; font-display: swap; }
-:root { --bg: #07120e; --panel: #10211a; --band: #132c21; --text: #eef4ef; --soft: #c4d3ca; --quiet: #a9beb2; --coral: #ff5a36; --on-coral: #1a0a03; --line: #33473d; --pad: clamp(20px, 4vw, 56px);
+:root { --bg: #07120e; --panel: #10211a; --band: #0d1f18; --text: #eef4ef; --soft: #c4d3ca; --quiet: #a9beb2; --coral: #ff5a36; --on-coral: #1a0a03; --line: #33473d; --pad: clamp(20px, 4vw, 56px);
   --trips: #1fc9cc; --events: #ff5a36; --stories: #f2c14e; --family: #c9b6ff; }
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
@@ -61,7 +61,7 @@ a { color: #ff8a6e; text-underline-offset: 3px; } a:hover { color: #ffc3a6; }
 .sq { display: grid; grid-template-columns: 1fr 1fr; }
 .sq li { position: relative; display: flex; flex-direction: column; gap: 14px; padding: clamp(24px, 4vw, 56px); background: var(--c); color: var(--t); }
 .sq h3 { font-size: clamp(36px, 4.5vw, 64px); line-height: .98; font-weight: 850; font-stretch: 116%; letter-spacing: -.025em; }
-.sq p { font-size: clamp(21px, 2.05vw, 30px); line-height: 1.28; font-weight: 500; text-wrap: pretty; } .sq h3 + p { margin-bottom: 10px; }
+.sq p { font-size: clamp(19px, 1.45vw, 26px); line-height: 1.3; font-weight: 500; text-wrap: balance; }   /* one line each from about 1,200 px up */ .sq h3 + p { margin-bottom: 10px; }
 .sq .film { position: relative; margin-top: auto; aspect-ratio: 16 / 9; overflow: hidden; background: rgba(0, 0, 0, .12); } .sq .film img, .sq .film video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; } .sq .film video { opacity: 0; transition: opacity .3s ease; } .sq .film video.on { opacity: 1; }
 .sq .btn { align-self: flex-start; margin-top: 8px; background: var(--t); color: #fff; }
 .sq .btn::after { content: ""; position: absolute; inset: 0; }   /* the whole square is the button */
@@ -100,7 +100,7 @@ a { color: #ff8a6e; text-underline-offset: 3px; } a:hover { color: #ffc3a6; }
 @media (prefers-reduced-motion: reduce) { .wayA .via .d { stroke-dashoffset: 0; } .wayA .via .h { opacity: 1; } }
 .pick { border-top: 6px solid var(--coral); padding-top: 18px; } .pick .n { font-size: 22px; font-weight: 750; } .pick .n b { color: var(--coral); } .pick p { max-width: 780px; margin-top: 6px; font-size: 19px; color: var(--soft); }
 
-.two { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 72px; align-items: start; } .two dl { display: grid; gap: 34px; } .two dl > div { display: grid; grid-template-columns: 76px 1fr; column-gap: 26px; align-items: start; } .two dl svg { grid-row: 1 / 3; width: 76px; height: 76px; } .two dt { align-self: end; } .two dt { font-weight: 750; font-size: 22px; } .two dd { margin-top: 4px; color: var(--soft); font-size: 18px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 72px; align-items: start; } .two dl { display: grid; gap: 34px; } .two dl > div { display: grid; grid-template-columns: 76px 1fr; column-gap: 26px; align-items: start; } .two dl svg { grid-row: 1 / 3; width: 76px; height: 76px; } .two dt { align-self: end; } .two dt { font-weight: 750; font-size: 22px; } .two dd { margin-top: 4px; text-wrap: pretty; color: var(--soft); font-size: 18px; }
 @media (max-width: 859px) { .two { grid-template-columns: 1fr; } }
 
 .head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 32px; margin-bottom: 28px; } .head a { font-weight: 650; font-size: 18px; padding: 10px 0; }

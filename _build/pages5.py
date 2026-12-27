@@ -10,10 +10,10 @@ FILM['hannibal'] = (HM + 'hannibal.mp4', HM + 'hannibal.jpg'); FILM['walsh'] = (
 def opens(k, title): return f'data-open-video="{FILM[k][0]}" data-aspect="16:9" data-title="{e(title)}" data-poster="{FILM[k][1]}"'
 
 DOORS = [
- ('trips', '#04262a', 'I sell trips', 'Tours, coach, cruise, rail, walking and cycling. Show travelers the route before they book.', '<a class="btn" href="/showcase/">See videos for trips</a>'),
- ('events', '#240801', 'I run events', 'Rides, races, rallies and festivals. A route reveal, daily clips and your sponsors on screen.', '<a class="btn" href="/made-for/cycling-events/">See videos for events</a>'),
- ('stories', '#2b1d00', 'I tell stories', 'YouTube, documentaries, books and museums. Map clips ready to drop into your edit.', f'<button type="button" class="btn" {opens("hannibal", "Hannibal’s march on Rome")}>Watch a story video</button>'),
- ('family', '#1c0f42', 'It’s our own journey', 'Family history, weddings and trips of a lifetime, with your names, dates and photos.', f'<button type="button" class="btn" {opens("walsh", "The Walsh family, 1847 to 1936 (a made-up family)")}>Watch a family video</button>'),
+ ('trips', '#04262a', 'I sell trips', 'Show travelers your tour, cruise or rail route before they book.', '<a class="btn" href="/showcase/">See videos for trips</a>'),
+ ('events', '#240801', 'I run events', 'Reveal your ride, race or rally, with sponsors on screen.', '<a class="btn" href="/made-for/cycling-events/">See videos for events</a>'),
+ ('stories', '#2b1d00', 'I tell stories', 'Map clips for YouTube, documentaries, books and museums.', f'<button type="button" class="btn" {opens("hannibal", "Hannibal’s march on Rome")}>Watch a story video</button>'),
+ ('family', '#1c0f42', 'It’s our own journey', 'Family history, weddings and once-in-a-lifetime trips.', f'<button type="button" class="btn" {opens("walsh", "The Walsh family, 1847 to 1936 (a made-up family)")}>Watch a family video</button>'),
 ]
 SIX = [('peru', 'Lima to Machu Picchu', 'Private journey'), ('blueridge', 'The Blue Ridge Parkway', 'Scenic drive'), ('route66', 'Route 66', 'Road trip'),
        ('dc', 'Four days in Washington DC', 'School trip'), ('rail', 'Switzerland by rail', 'Rail journey'), ('hannibal', 'Hannibal’s march on Rome', 'History')]
@@ -120,9 +120,9 @@ def home_page(path, index, options=False):
 
   <div class="band"><section class="wrap two" aria-labelledby="why-t">
     <h2 class="h2" id="why-t">Here’s what we do for you</h2>
-    <dl><div>{ICONS3['route']}<dt>The real route</dt><dd>We trace the actual roads, trails, ferries and trains, then check every stop against your itinerary.</dd></div>
-      <div>{ICONS3['look']}<dt>Your look</dt><dd>Your logo, colors and font, on a map style chosen to suit the journey.</dd></div>
-      <div>{ICONS3['shape']}<dt>Every shape</dt><dd>Widescreen, vertical and square, up to 4K. One order covers your website, Reels and email.</dd></div></dl>
+    <dl><div>{ICONS3['route']}<dt>Your real route</dt><dd>We trace the actual roads, trails, ferries and trains, then check every stop against your itinerary.</dd></div>
+      <div>{ICONS3['look']}<dt>Your look &amp; feel</dt><dd>Your logo, colors and font, on a map style chosen to suit the journey.</dd></div>
+      <div>{ICONS3['shape']}<dt>Your video, everywhere</dt><dd>Website, social media, email, trade shows or TV. One order gives you widescreen, vertical and square, up to 4K.</dd></div></dl>
   </section></div>
 
   <section class="sec wrap" id="videos" aria-labelledby="films-t">
@@ -136,7 +136,7 @@ def home_page(path, index, options=False):
       <div><strong>{usd('$179', '€169')}</strong><span class="d">One video, up to 90 seconds and 12 stops.</span></div>
       <div><strong>{usd('$159', '€149')}</strong><span class="d">Each, for five or more.</span></div>
       <div><strong>{usd('$139', '€129')}</strong><span class="d">Each, for twenty or more.</span></div>
-      <div><strong>{usd('$79', '€79')}</strong><span class="d">A short clip of one day or one leg.</span></div>
+      <div><strong>{usd('$79', '€79')}</strong><span class="d">A short clip of one day or leg.</span></div>
     </div>
     <p class="prices-foot">Half to start, half on delivery. <a href="/pricing/">See everything that’s included</a></p>
   </section></div>
