@@ -55,6 +55,17 @@ def header6(cur='', home=False, cta='#start'):
   </div>
 </header>
 '''
+def client(ident='client-t'):
+    """A real client, with his permission (Jamie Gilpin, 29 Dec 2026): his words, one of his videos and a link to his website."""
+    src = 'https://media.iterramaps.com/clients/outfitter-bicycle-tours/tuscany-v2/wide.web.mp4'
+    return f'''  <section class="sec wrap client" aria-labelledby="{ident}">
+    <figure>{video(src, 'The Heart of Tuscany, eight nights by bike with Outfitter Bicycle Tours', '/media/home/client-tuscany.jpg', auto=True)}</figure>
+    <div><h2 class="sr-only" id="{ident}">What our clients say</h2>
+      <blockquote><p>“They look wonderful!”</p></blockquote>
+      <p class="by"><b>Jamie Gilpin</b>Outfitter Bicycle Tours</p>
+      <p>We made videos of six of their tours in France, Italy and North Carolina. This is the Heart of Tuscany.</p>
+      <a class="btn btn-line" href="https://outfittertours.com/" target="_blank" rel="noopener">Visit Outfitter Bicycle Tours</a></div>
+  </section>'''
 def start(src='', h='Where does it go?', lead='Paste a link, list the stops, or just describe it.', place='Cork, New York, Chicago, 1921'):
     return f'''  <section class="start" id="start" aria-labelledby="start-t">
     <div class="wrap">
@@ -81,7 +92,7 @@ def footer6(js=True):
     L = [('/showcase/', 'All videos'), ('/made-for/tours/', 'Tours and trips'), ('/made-for/cycling-events/', 'Events'), ('/made-for/stories/', 'Channels and storytellers'), ('/made-for/family-history/', 'Families'), ('/how-it-works/', 'How it works'), ('/pricing/', 'Pricing'), ('/about/', 'About'), ('/terms/', 'Terms'), ('/privacy.html', 'Privacy notice')]
     return f'''<footer class="ft"><div class="wrap">
   <ul>{''.join(f'<li><a href="{u}">{n}</a></li>' for u, n in L)}<li><a href="#" class="js-cookie-settings">Cookie settings</a></li><li><a href="mailto:hello@iterramaps.com">hello@iterramaps.com</a></li></ul>
-  <div class="ft-base"><span>© <span class="js-year">2026</span> Iterra Maps, Dublin, Ireland. The travel companies, events and families in our videos are made up.</span><span>{CREDIT}</span></div>
+  <div class="ft-base"><span>© <span class="js-year">2026</span> Iterra Maps, Dublin, Ireland. Outfitter Bicycle Tours is a client. The other travel companies, events and families in our videos are made up.</span><span>{CREDIT}</span></div>
 </div></footer>
 <dialog class="reel-player" id="reel-player" aria-labelledby="reel-player-title">
   <div class="reel-player-head"><h2 id="reel-player-title">Video</h2><button class="reel-player-close" type="button" aria-label="Close video"><svg width="20" height="20" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>

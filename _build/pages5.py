@@ -88,6 +88,8 @@ def home():
       <div>{ICONS3['shape']}<dt>Your video, everywhere</dt><dd>Website, social media, email, trade shows or TV. One order gives you widescreen, vertical and square, up to 4K.</dd></div></dl>
   </section></div>
 
+{client()}
+
   <section class="sec wrap" id="videos" aria-labelledby="films-t">
     <div class="head"><h2 class="h2" id="films-t">Six to start with</h2><a href="/showcase/">See all {len(SHOWCASES) + 2} videos</a></div>
     <ul class="films">{''.join(film_card(*f) for f in SIX)}</ul>
