@@ -35,6 +35,11 @@
   .ka-offer .ka-sign { margin-top: 20px; font-size: 16px; color: #c9d2d6; }
   .ka-offer .ka-sign a { color: #fff; }
   @media (max-width: 560px) { .sp-for { white-space: nowrap; } .sp-for > span { display: none; } .brand-name { white-space: nowrap; } }
+  .ka-vert { margin-top: clamp(48px, 7vw, 80px); justify-content: center; align-items: center; gap: 34px clamp(34px, 7vw, 96px); }
+  .ka-vert .sp-shapes-text { align-self: center; max-width: 380px; }
+  .ka-vert .sp-shapes-text h2 { font-size: clamp(27px, 3.2vw, 38px); font-weight: 800; }
+  .ka-vert .sp-shapes-text > p { font-size: 18px !important; }
+  @media (max-width: 760px) { .ka-vert .sp-shapes-text { flex: none; max-width: none; } }
   .ka-credits { margin-top: 36px; max-width: 60em; }
   .ka-credits p { margin: 0 0 8px; }
 </style>
@@ -50,7 +55,7 @@
 <main id="main" class="wrap sp">
   <section class="ka-hero">
     <h1>Alta Via&nbsp;2, Day&nbsp;2: Corvara to Rifugio Kostner</h1>
-    <p>Hi Kraig. We took your GPS track for the day over Piz Boè and made two animated maps from it: one that flies along with you, and one that shows the whole day at once.</p>
+    <p>Hi Kraig. We took your GPS track for the day over Piz Boè and made two animated maps from it. One flies along with you, and the other shows the whole day at once.</p>
   </section>
 
   <section aria-label="The flight">
@@ -61,7 +66,7 @@
       </div>
       <figcaption><span class="sp-actions">
         <button type="button" class="sp-fs"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Watch full screen</span></button>
-        <a class="sp-dl" href="https://media.iterramaps.com/samples/kraig-adams/flight.mp4" download="alta-via-2-day-2-flight.mp4"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0L4.5 6.5M8 10l3.5-3.5M2.5 13.5h11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Download (1080p, 46 MB)</span></a>
+        <a class="sp-dl" href="https://media.iterramaps.com/samples/kraig-adams/flight-4k.mp4" download="alta-via-2-day-2-flight-4k.mp4"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0L4.5 6.5M8 10l3.5-3.5M2.5 13.5h11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Download in 4K</span></a>
       </span></figcaption>
     </figure>
     <p class="ka-note"><strong>One thing we changed.</strong> We left out your first try at Piz Boè, when the thunder sent you back down to the hut, so the line goes up once. It’s easy to put back if you’d rather show it.</p>
@@ -77,21 +82,39 @@
       </div>
       <figcaption><span class="sp-actions">
         <button type="button" class="sp-fs"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Watch full screen</span></button>
-        <a class="sp-dl" href="https://media.iterramaps.com/samples/kraig-adams/map.mp4" download="alta-via-2-day-2-map.mp4"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0L4.5 6.5M8 10l3.5-3.5M2.5 13.5h11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Download (1080p, 18 MB)</span></a>
+        <a class="sp-dl" href="https://media.iterramaps.com/samples/kraig-adams/map-4k.mp4" download="alta-via-2-day-2-map-4k.mp4"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0L4.5 6.5M8 10l3.5-3.5M2.5 13.5h11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Download in 4K</span></a>
+      </span></figcaption>
+    </figure>
+  </section>
+
+  <section class="sp-shapes ka-vert" aria-label="The vertical version">
+    <div class="sp-shapes-text">
+      <h2>And one for Shorts and Reels</h2>
+      <p>The same flight in vertical, with the camera planned again for the tall frame. It isn’t cropped from the wide one.</p>
+    </div>
+    <figure class="sp-video sp-phone-vid tall">
+      <div class="sp-phone"><div class="sp-frame" style="aspect-ratio:9/16">
+        <video controls muted loop playsinline preload="metadata" poster="poster-vertical.jpg" src="https://media.iterramaps.com/samples/kraig-adams/flight-vertical.web.mp4" data-full="https://media.iterramaps.com/samples/kraig-adams/flight-vertical.mp4" aria-label="The flight in vertical, 36 seconds"></video>
+        <p class="sp-missing" hidden>This video is on its way.</p>
+      </div><span class="sp-phone-bar" aria-hidden="true"></span></div>
+      <figcaption><span class="sp-actions">
+        <button type="button" class="sp-fs"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Watch full screen</span></button>
+        <a class="sp-dl" href="https://media.iterramaps.com/samples/kraig-adams/flight-vertical.mp4" download="alta-via-2-day-2-flight-vertical.mp4"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0L4.5 6.5M8 10l3.5-3.5M2.5 13.5h11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Download</span></a>
       </span></figcaption>
     </figure>
   </section>
 
   <section class="ka-offer" aria-label="Our offer">
-    <h2>We’d like to make the maps for one of your guides, free</h2>
-    <p>You’d send us the GPS tracks for the hike. We’d make every map in the guide and send you the finished files, ready to drop into your edit.</p>
+    <h2>We’d like to make five maps for one of your guides, free</h2>
+    <p>You’d send us the GPS tracks for the hike. We’d make the maps and send you the finished files, ready to drop into your edit.</p>
     <div class="ka-cols">
       <div>
         <h3>What you’d get</h3>
         <ul>
-          <li>A map for each day, and one of the whole route</li>
-          <li>Your colors and wording, with miles and feet</li>
-          <li>Files up to 4K, at the length you need</li>
+          <li>The whole route, plus up to four days you choose</li>
+          <li>One of the five as a flight, like the one at the top</li>
+          <li>The flight and the whole route in vertical too</li>
+          <li>Files in 4K, with your colors and wording</li>
         </ul>
       </div>
       <div>
@@ -100,17 +123,19 @@
           <li>Our small mark left in the corner of the maps</li>
           <li>“Maps: Iterra Maps” and a link in the video description</li>
           <li>A link on the written guide’s page</li>
+          <li>A tag for @iterramaps when you post a vertical one</li>
         </ul>
       </div>
     </div>
     <p>How it looks depends on where the hike is. Flying over real photos like this needs very sharp aerial images. We have them for the lower 48 states, France, Switzerland, Spain and this part of the Dolomites. For somewhere like Patagonia or Nepal, we’d use a shaded relief map instead.</p>
+    <p style="margin-top:16px">We’d fit this around our client work, so tell us when you hope to publish and we’ll agree on a date with you.</p>
     <p class="ka-ask">Which guide are you making next?</p>
     <a class="btn btn-primary" href="mailto:hello@iterramaps.com?subject=Maps%20for%20my%20next%20guide">Email Patrick</a>
     <p class="ka-sign">Patrick at Iterra Maps · <a href="mailto:hello@iterramaps.com">hello@iterramaps.com</a></p>
   </section>
 
   <div class="small ka-credits">
-    <p>Both videos are yours to use, whether or not you take us up on this. The page isn’t listed on our site or in search engines, and we won’t show the videos to anyone else without your OK.</p>
+    <p>These videos are yours to use, whether or not you take us up on this. The page isn’t listed on our site or in search engines, and we won’t show the videos to anyone else without your OK.</p>
     <p>Route: © Kraig Adams. Aerial photos: Autonomous Province of Bolzano (CC BY 4.0). Wider area: Sentinel-2 cloudless 2016 by EOX (CC BY 4.0). Terrain: Tilezen/AWS, Copernicus EU-DEM, USGS.</p>
   </div>
 </main>
