@@ -17,7 +17,7 @@ M6 = {   # titles and descriptions that change with the new site; the rest come 
  'privacy.html': ('Privacy notice · Iterra Maps', 'What happens to the details you send through this website.'),
 }
 for _k, (_t, _d) in M6.items(): assert len(_t) <= 60 and len(_d) <= 155, (_k, len(_t), len(_d))
-def out(path, body, cur='', og='/og-image.png', ld=(), index=True, main='', cta='#start', extra=''):
+def out(path, body, cur='', og='/og-image.jpg', ld=(), index=True, main='', cta='#start', extra=''):
     t, d = M6.get(path) or META[path]
     put(path, head(t, d, path, og, ld, extra) + header6(cur, cta=cta) + f'<main id="main"{f" class={chr(34)}{main}{chr(34)}" if main else ""}>\n{body}\n</main>\n' + footer6(), index)
 bc = lambda *x: bc_ld([('Iterra Maps', '')] + list(x))
@@ -223,7 +223,7 @@ def audience(path, crumb, color, dark, h1, lead, vid, uses_h, uses, shows_h, sho
   {PRICE}
 {faq(qs)}
 {start(crumb, h, slead, place)}'''
-    out(path, body, 'made-for', og or '/og-image.png', [x for x in (vld, faq_ld([(q, a) for q, a in qs]), bc(('Who it’s for', 'made-for/'), (crumb, path))) if x])
+    out(path, body, 'made-for', og or '/og-image.jpg', [x for x in (vld, faq_ld([(q, a) for q, a in qs]), bc(('Who it’s for', 'made-for/'), (crumb, path))) if x])
 def vld(name, desc, src, img, dur, date): return {"@context": "https://schema.org", "@type": "VideoObject", "name": name, "description": desc, "thumbnailUrl": [BASE + img], "uploadDate": date, "duration": f"PT{dur // 60}M{dur % 60}S", "contentUrl": src, "publisher": {"@type": "Organization", "name": "Iterra Maps", "url": BASE + "/"}}
 def cap(t, link=None): return f'<figcaption>{e(t)}{f" <a href={chr(34)}{link}{chr(34)}>See what’s in this video</a>" if link else ""}</figcaption>'
 def shape_pair(k, name, h, p):
@@ -347,6 +347,7 @@ def plain():
     pages.terms(); pages2.carry_privacy(); pages.page, pages2.page = real, real
     t = re.sub(r'<nav class="crumbs".*?</nav>', '', keep['terms/'], flags=re.S)
     old = 'You can use the videos in your own marketing, on any channel, for as long as you like'; assert old in t
+    t = t.replace('Last updated: November 30, 2026', 'Last updated: January 1, 2027')
     t = t.replace(old, 'You can use the videos in your own marketing, your own videos and productions, and at home with your family, on any channel, for as long as you like')
     out('terms/', f'<div class="wrap prose6">{t}</div>', ld=[bc(('Terms', 'terms/'))], cta='/sample.html')
     out('privacy.html', f'<div class="wrap prose6">{keep["privacy.html"]}</div>', cta='/sample.html')

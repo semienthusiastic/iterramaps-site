@@ -1,8 +1,8 @@
 # The new look (Dec 2026): the shared head, menu, footer and form for every page, and where the new pages live.
 from core import *
 import os as _o
-# Until Patrick approves the new site, every page is built under this private address. SITE_LAUNCH=1 builds the same pages at their real addresses.
-LAUNCH = _o.environ.get('SITE_LAUNCH') == '1'
+# Live since 1 January 2027. SITE_LAUNCH=0 builds the same pages under the private preview address instead.
+LAUNCH = _o.environ.get('SITE_LAUNCH', '1') == '1'
 ROOT = '' if LAUNCH else 'for/new-home-q4mv7/'
 NEW = set()        # every address of the new site, so links between its pages stay inside the preview
 DOCS = {}
@@ -15,7 +15,7 @@ def head(title, desc, path, og, ld, extra=''):
     lds = ''.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in ld)
     index = path not in ('thanks.html', '404.html')
     rob = f'<link rel="canonical" href="{BASE}/{path}">' if LAUNCH and index else '<meta name="robots" content="noindex, nofollow">'
-    dim = '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n' if og == '/og-image.png' else ''
+    dim = '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n' if og == '/og-image.jpg' else ''
     return f'''<!doctype html>
 <html lang="en-US">
 <head>

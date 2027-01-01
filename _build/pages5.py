@@ -63,10 +63,10 @@ def home():
     pre = f'''<link rel="preload" as="image" href="{HM}hero3-phone.jpg" media="(max-width: 699px)" fetchpriority="high">
 <link rel="preload" as="image" href="{HM}hero3-wide.jpg" media="(min-width: 700px)" fetchpriority="high">
 '''
-    org = {"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Iterra Maps", "url": BASE + "/", "logo": BASE + "/brand/iterra-mark-512.png", "image": BASE + "/og-image.png", "email": "hello@iterramaps.com",
+    org = {"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Iterra Maps", "url": BASE + "/", "logo": BASE + "/brand/iterra-mark-512.png", "image": BASE + "/og-image.jpg", "email": "hello@iterramaps.com",
            "description": "Animated route map videos for tour companies, events, channels and families.", "areaServed": ["US", "IE", "GB"], "priceRange": "$$", "address": {"@type": "PostalAddress", "addressLocality": "Dublin", "addressCountry": "IE"}}
     site = {"@context": "https://schema.org", "@type": "WebSite", "name": "Iterra Maps", "url": BASE + "/"}
-    doc = head(title, desc, '', '/og-image.png', [org, site, faq_ld(FAQ)], pre) + header6('', home=True) + f'''<main id="main">
+    doc = head(title, desc, '', '/og-image.jpg', [org, site, faq_ld(FAQ)], pre) + header6('', home=True) + f'''<main id="main">
   <div class="open">
   <section class="hero" id="top" aria-labelledby="h1">
     <div class="hero-film"><picture><source media="(max-width: 699px)" srcset="{HM}hero3-phone.jpg"><img src="{HM}hero3-wide.jpg" alt="Going-to-the-Sun Road in Montana, drawn in red on real aerial photos of the mountains" width="1920" height="744" fetchpriority="high"></picture>

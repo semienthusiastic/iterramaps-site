@@ -12,9 +12,11 @@ def copy_static():
     if os.path.exists(OUT): shutil.rmtree(OUT)
     os.makedirs(OUT + 'assets')
     for d in ('fonts', 'brand', 'embed'): shutil.copytree(LIVE + d, OUT + d)
-    for f in ('CNAME', 'favicon.ico', 'favicon.svg', 'apple-touch-icon.png', 'og-image.png', 'DEPLOY.md', 'feedback.html', 'main.js', 'currency.js'): shutil.copy(LIVE + f, OUT + f)
+    for f in ('CNAME', 'favicon.ico', 'favicon.svg', 'apple-touch-icon.png', 'og-image.png', 'og-image.jpg', 'DEPLOY.md', 'feedback.html', 'main.js', 'currency.js'): shutil.copy(LIVE + f, OUT + f)
     # private sample pages: carried over as they are, minus the practice page
-    shutil.copytree(LIVE + 'for', OUT + 'for', ignore=shutil.ignore_patterns('test-k7q2'))
+    shutil.copytree(LIVE + 'for', OUT + 'for', ignore=shutil.ignore_patterns('test-k7q2', 'new-home-q4mv7'))
+    if pages6.LAUNCH:   # the old preview address now leads to the real home page
+        os.makedirs(OUT + 'for/new-home-q4mv7'); open(OUT + 'for/new-home-q4mv7/index.html', 'w').write('<!doctype html><html lang="en-US"><head><meta charset="utf-8"><title>Iterra Maps</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=/"></head><body><a href="/">Go to Iterra Maps</a></body></html>\n')
     shutil.copytree(LIVE + 'media/home', OUT + 'media/home')   # the films on the new home page
     # the generator travels with the site (GitHub Pages does not publish folders that start with an underscore)
     shutil.copytree(HERE, OUT + '_build', ignore=shutil.ignore_patterns('__pycache__'))

@@ -1,138 +1,154 @@
 {
  "": [
-  "dd738073a323",
-  "2026-12-27"
- ],
- "pricing/": [
-  "c23d3a24cc39",
-  "2026-12-27"
- ],
- "how-it-works/": [
-  "42f7cff9a7cc",
-  "2026-12-27"
- ],
- "sample.html": [
-  "8578acde3191",
-  "2026-11-13"
- ],
- "showcase/": [
-  "48d25f166e72",
-  "2026-12-27"
- ],
- "made-for/": [
-  "f2cb62c4b13a",
-  "2026-12-27"
- ],
- "about/": [
-  "eafbb3ed4efe",
-  "2026-12-27"
- ],
- "terms/": [
-  "923e18af7ef6",
-  "2026-12-27"
- ],
- "made-for/cycling-events/": [
-  "37069724c4ae",
-  "2026-12-27"
- ],
- "showcase/canadian-rockies-by-coach/": [
-  "22ffe2b38b57",
-  "2026-12-27"
- ],
- "showcase/lakeshore-330/": [
-  "e053452e8f34",
-  "2026-12-27"
- ],
- "showcase/switzerland-by-rail/": [
-  "5f5781848807",
-  "2026-12-27"
- ],
- "showcase/camino-sarria-to-santiago/": [
-  "3480f8f19cdc",
-  "2026-12-27"
- ],
- "showcase/danube-cycle-path-passau-to-vienna/": [
-  "431e9873e215",
-  "2026-12-27"
- ],
- "showcase/loire-chateaux-by-bike/": [
-  "c9b8cd2f7a62",
-  "2026-12-27"
- ],
- "showcase/puglia-by-bike/": [
-  "95720f6b275d",
-  "2026-12-27"
- ],
- "showcase/vermont-fall-foliage-by-bike/": [
-  "216c3651256a",
-  "2026-12-27"
- ],
- "showcase/otago-central-rail-trail/": [
-  "831b4d913a13",
-  "2026-12-27"
- ],
- "showcase/mallorca-sa-calobra-day/": [
-  "845b650233f5",
-  "2026-12-27"
- ],
- "showcase/alpe-dhuez-and-col-du-galibier/": [
-  "6486d2a7a8ad",
-  "2026-12-27"
+  "759b94ac9d3e",
+  "2027-01-01"
  ],
  "showcase/route-66-road-trip/": [
-  "45cb0c648aaa",
-  "2026-12-27"
+  "f4a5e0851c8c",
+  "2027-01-01"
  ],
  "showcase/blue-ridge-parkway-drive/": [
-  "ba1d8c3ad592",
-  "2026-12-27"
+  "b17384c81e87",
+  "2027-01-01"
  ],
  "showcase/pacific-coast-highway-road-trip/": [
-  "dfd8f39ee2a2",
-  "2026-12-27"
+  "fea4e17aba14",
+  "2027-01-01"
  ],
  "showcase/grand-circle-national-parks-by-coach/": [
-  "c94ce5181b26",
-  "2026-12-27"
+  "19e6a259224f",
+  "2027-01-01"
  ],
  "showcase/lima-to-machu-picchu-private-journey/": [
-  "52ba4610a693",
-  "2026-12-27"
+  "9f5cee1c972d",
+  "2027-01-01"
  ],
  "showcase/british-virgin-islands-sailing-week/": [
-  "dc9af40fac83",
-  "2026-12-27"
+  "82f217a3a6eb",
+  "2027-01-01"
  ],
  "showcase/washington-dc-school-trip/": [
-  "ef3c0b659d43",
-  "2026-12-27"
+  "41cef5dc8426",
+  "2027-01-01"
  ],
- "made-for/cycling-tours/": [
-  "0ed33b085dd0",
-  "2026-12-27"
+ "showcase/danube-cycle-path-passau-to-vienna/": [
+  "0b2750858a35",
+  "2027-01-01"
  ],
- "made-for/motorcoach-tours/": [
-  "21b8258cbc42",
-  "2026-12-27"
+ "showcase/loire-chateaux-by-bike/": [
+  "9823fc98b9d7",
+  "2027-01-01"
  ],
- "showcase/alaska-inside-passage/": [
-  "9e34a2402992",
-  "2026-12-27"
+ "showcase/puglia-by-bike/": [
+  "52ed08926d98",
+  "2027-01-01"
+ ],
+ "showcase/vermont-fall-foliage-by-bike/": [
+  "edf7ddcb3d40",
+  "2027-01-01"
+ ],
+ "showcase/otago-central-rail-trail/": [
+  "4c25d6e0d0e3",
+  "2027-01-01"
+ ],
+ "showcase/mallorca-sa-calobra-day/": [
+  "c16c58f410a4",
+  "2027-01-01"
+ ],
+ "showcase/alpe-dhuez-and-col-du-galibier/": [
+  "31691d76da09",
+  "2027-01-01"
  ],
  "showcase/napa-and-sonoma-by-bike/": [
-  "33fad930b3dc",
-  "2026-12-27"
- ],
- "showcase/one-route-many-looks/": [
-  "878243e21678",
-  "2026-12-27"
+  "d90307d2a740",
+  "2027-01-01"
  ],
  "showcase/texas-hill-country-charity-ride/": [
-  "26df1dbc5017",
-  "2026-12-27"
+  "bc7adf0d913f",
+  "2027-01-01"
+ ],
+ "showcase/lakeshore-330/": [
+  "f30cf24aee3f",
+  "2027-01-01"
+ ],
+ "showcase/canadian-rockies-by-coach/": [
+  "6703b3e9abc5",
+  "2027-01-01"
+ ],
+ "showcase/alaska-inside-passage/": [
+  "f879ac060114",
+  "2027-01-01"
+ ],
+ "showcase/switzerland-by-rail/": [
+  "be11016ea9ca",
+  "2027-01-01"
+ ],
+ "showcase/camino-sarria-to-santiago/": [
+  "9c7ecdac87a7",
+  "2027-01-01"
+ ],
+ "showcase/one-route-many-looks/": [
+  "6821e06406ba",
+  "2027-01-01"
+ ],
+ "showcase/going-to-the-sun-road/": [
+  "8ee70c8d6a94",
+  "2027-01-01"
+ ],
+ "showcase/": [
+  "388cedd0ee70",
+  "2027-01-01"
+ ],
+ "made-for/": [
+  "50828040aeb3",
+  "2027-01-01"
+ ],
+ "made-for/tours/": [
+  "5825e277ea6e",
+  "2027-01-01"
+ ],
+ "made-for/cycling-tours/": [
+  "cf717d053994",
+  "2027-01-01"
+ ],
+ "made-for/motorcoach-tours/": [
+  "19526fb7bf5d",
+  "2027-01-01"
+ ],
+ "made-for/cycling-events/": [
+  "26ed021bf4b2",
+  "2027-01-01"
+ ],
+ "made-for/stories/": [
+  "dd0e0db84697",
+  "2027-01-01"
+ ],
+ "made-for/family-history/": [
+  "03bcfe2ac757",
+  "2027-01-01"
+ ],
+ "pricing/": [
+  "d8bf41fbdbe4",
+  "2027-01-01"
+ ],
+ "how-it-works/": [
+  "68e2bffdd2ad",
+  "2027-01-01"
+ ],
+ "sample.html": [
+  "fb50a7eb26cc",
+  "2027-01-01"
+ ],
+ "about/": [
+  "1a80cb1f265f",
+  "2027-01-01"
+ ],
+ "terms/": [
+  "119d9530e42a",
+  "2027-01-01"
  ],
  "privacy.html": [
-  "68ffc88028d6",
-  "2026-11-13"
+  "103d350bd01f",
+  "2027-01-01"
  ]
 }
