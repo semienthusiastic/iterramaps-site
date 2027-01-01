@@ -7,7 +7,7 @@ ROOT = '' if LAUNCH else 'for/new-home-q4mv7/'
 NEW = set()        # every address of the new site, so links between its pages stay inside the preview
 DOCS = {}
 usd = lambda u, eu: f'<span data-usd="{u}" data-eur="{eu}">{u}</span>'
-CREDIT = 'Map data © OpenStreetMap contributors. Maps: OpenFreeMap, OpenMapTiles. Terrain: Tilezen/AWS, Copernicus EU-DEM, USGS.'
+CREDIT = 'Map data © OpenStreetMap contributors. Maps: OpenFreeMap, OpenMapTiles. Terrain: Tilezen/AWS, Copernicus EU-DEM, USGS. Aerial photos: USGS The National Map.'
 MENU = [('showcase', '/showcase/', 'Videos'), ('made-for', '/made-for/', 'Who it’s for'), ('how', '/how-it-works/', 'How it works'), ('pricing', '/pricing/', 'Pricing')]
 CUR = '<div class="cur-switch" role="group" aria-label="Show prices in"><button type="button" class="js-cur" data-cur="usd" aria-pressed="true">$ USD</button><button type="button" class="js-cur" data-cur="eur" aria-pressed="false">€ EUR</button></div>'
 

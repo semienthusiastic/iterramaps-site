@@ -4,7 +4,8 @@ from meta import META
 import pages, pages2, pages3, pages4, pages5, looks_data
 HM = '/media/home/'
 M6 = {   # titles and descriptions that change with the new site; the rest come from meta.py
- 'showcase/': ('Animated route map video examples · Iterra Maps', 'Watch 24 animated route map videos: road trips, bike tours, coach tours, cruises, rail, charity rides, history and family stories, in many map styles.'),
+ 'showcase/': ('Animated route map video examples · Iterra Maps', 'Watch 25 animated route map videos: road trips, bike tours, coach tours, cruises, rail, charity rides, history and family stories, in many map styles.'),
+ 'showcase/going-to-the-sun-road/': ('Going-to-the-Sun Road photo flight · Iterra Maps', 'Fly the 48 miles of Going-to-the-Sun Road in Glacier National Park on real aerial photos, from Lake McDonald over Logan Pass to Saint Mary.'),
  'made-for/': ('Who our route map videos are for · Iterra Maps', 'Animated route map videos for tour companies, events, YouTube channels, documentaries, museums and families. Pick yours and watch an example.'),
  'made-for/tours/': ('Route map videos for tours and trips · Iterra Maps', 'Show travelers the whole trip in about a minute: animated route map videos for tours, cruises, rail, walking, school trips and private journeys.'),
  'made-for/stories/': ('Map animations for YouTube and documentaries · Iterra Maps', 'Animated map videos for YouTube channels, documentaries, books and museums: journeys, voyages and marches on the real ground, ready for your edit.'),
@@ -149,13 +150,36 @@ def looks():
     vid = {"@context": "https://schema.org", "@type": "VideoObject", "name": "One route, twenty map styles", "description": META['showcase/one-route-many-looks/'][1], "thumbnailUrl": [BASE + '/media/showcase/looks-poster.jpg'], "uploadDate": '2026-11-08', "duration": "PT0M30S", "contentUrl": R2 + 'looks/poster.mp4', "publisher": {"@type": "Organization", "name": "Iterra Maps", "url": BASE + "/"}}
     out('showcase/one-route-many-looks/', body, 'showcase', poster(s), [vid, bc(('Videos', 'showcase/'), ('Map styles', 'showcase/one-route-many-looks/'))])
 
+def flight_page():
+    cards = [('The real mountains', 'Real aerial photos, laid over the real shape of the ground.', 24), ('Hidden when it should be', 'The road goes out of sight behind a ridge and comes back, as it would from a plane.', 33), ('The famous places, named', 'Lake McDonald, The Loop, Logan Pass and Saint Mary Lake, as the rider gets there.', 30),
+             ('The road ahead', 'A dashed line shows where the route goes next.', 9), ('The camera turns with the road', 'It swings around at Logan Pass and follows the descent to Saint Mary.', 36), ('The whole road at the end', 'The camera pulls back until all 48 miles are in view.', 47)]
+    body = f'''  <section class="top wrap">
+    <a class="back" href="/showcase/">All videos</a>
+    <h1>Going-to-the-Sun Road, from the air</h1>
+    <p class="lead">A photo flight: 48 miles across Glacier National Park in Montana, from Apgar over Logan Pass to Saint Mary, on real aerial photos.</p>
+    <figure class="main-video">{video(R2 + 'flight/wide.mp4', 'Photo flight along Going-to-the-Sun Road, Montana', '/media/showcase/flight-wide.jpg', auto=True, main=True)}<figcaption>One of our own. Aerial photos: USGS The National Map.</figcaption></figure>
+  </section>
+  <section class="sec wrap" aria-labelledby="in-t"><h2 class="h2" id="in-t">What to look for</h2>{pts(cards)}</section>
+  <div class="band"><section class="wrap shapes shapes-2" aria-labelledby="shapes-t">
+    <div><h2 class="h2" id="shapes-t">Made for phones too</h2><p class="lead2">The same flight in vertical, with its own camera, for Reels, Shorts and Stories.</p></div>
+    <figure class="tall">{video(R2 + 'flight/vertical.mp4', 'Photo flight along Going-to-the-Sun Road, vertical version', '/media/showcase/flight-vertical.jpg', 'tall')}<figcaption>Vertical</figcaption></figure>
+  </section></div>
+  <section class="sec wrap two" aria-labelledby="need-t">
+    <h2 class="h2" id="need-t">Want to fly your route?</h2>
+    <div class="need"><p>Photo flights are priced by quote, because every route is different. We can make one wherever sharp aerial photos exist. Send us your route and we’ll tell you if yours is covered, and the price.</p><div class="row"><a class="btn" href="#start">Ask about your route</a><a class="btn btn-line" href="/pricing/">See our other prices</a></div></div>
+  </section>
+  <section class="sec wrap" aria-labelledby="more-t"><div class="head"><h2 class="h2" id="more-t">Watch another</h2><a href="/showcase/">See all videos</a></div><ul class="films">{''.join(sc_vcard(next(x for x in SHOWCASES if x['key'] == k)) for k in ('blueridge', 'peru', 'route66'))}</ul></section>
+{start('photo flight', 'Which route shall we fly?', place='Beartooth Highway, Red Lodge to Cooke City').replace('We reply within one business day and send you a free 15-second sample of your own route.', 'We reply within one business day and tell you if your route is covered, and the price.')}'''
+    u = 'showcase/going-to-the-sun-road/'
+    out(u, body, 'showcase', '/media/showcase/flight-wide.jpg', [vld('Going-to-the-Sun Road, from the air', M6[u][1], R2 + 'flight/wide.web.mp4', '/media/showcase/flight-wide.jpg', 52, '2027-01-01'), bc(('Videos', 'showcase/'), ('Going-to-the-Sun Road', u))])
+
 GROUPS = [('road', 'Road and coach', ('roadtrip', 'coach')), ('cycling', 'Cycling', ('cycling',)), ('sea', 'Rail, cruise and sailing', ('rail', 'cruise', 'sailing')), ('foot', 'Walking, school, private', ('walking', 'school', 'private')), ('events', 'Events', ('events',)), ('stories', 'History and family', ()), ('looks', 'Map styles', ('looks',))]
 def videos():
     g = {k: a for a, _, ks in GROUPS for k in ks}
     order = ['peru', 'blueridge', '#0', 'route66', 'rail', 'dc', 'bvi', 'charity', '#1', 'grandcircle', 'pch', 'walking', 'cruise', 'loire', 'coach', 'events', 'danube', 'puglia', 'tdf', 'vermont', 'napa', 'mallorca', 'otago', 'looks']
     by = {s['key']: s for s in SHOWCASES}; assert {x for x in order if x[0] != '#'} == set(by)
-    cards = ''.join(STORY[int(x[1])] if x[0] == '#' else sc_vcard(by[x], g[by[x]['kind']]) for x in order)
-    reels = [('going-to-the-sun-road', 'Going-to-the-Sun Road', 'Glacier National Park, in 3D', 'going-to-the-sun-road_1280x720_30fps.mp4', '16:9', '0:28'), ('million-dollar-highway', 'The Million Dollar Highway', 'Ouray to Silverton', 'the-million-dollar-highway_1280x720_30fps.mp4', '16:9', '0:28'),
+    cards = vcard('/media/showcase/flight-card.jpg', 'Going-to-the-Sun Road', 'Photo flight', '0:52', '/showcase/going-to-the-sun-road/', groups='road') + ''.join(STORY[int(x[1])] if x[0] == '#' else sc_vcard(by[x], g[by[x]['kind']]) for x in order)
+    reels = [('going-to-the-sun-road', 'Lake McDonald to Logan Pass', 'Glacier National Park, in 3D', 'going-to-the-sun-road_1280x720_30fps.mp4', '16:9', '0:28'), ('million-dollar-highway', 'The Million Dollar Highway', 'Ouray to Silverton', 'the-million-dollar-highway_1280x720_30fps.mp4', '16:9', '0:28'),
              ('miami-to-key-west', 'Miami to Key West', 'The Overseas Highway, vertical', 'miami-to-key-west_720x1280_30fps.mp4', '9:16', '0:25'), ('tour-du-mont-blanc', 'Tour du Mont Blanc', 'The first two days, in 3D', 'tour-du-mont-blanc-the-first-two-days_1280x720_30fps.mp4', '16:9', '0:23'),
              ('cyclades-island-hop', 'Cyclades island hop', 'Mykonos to Santorini by ferry', 'cyclades-island-hop_1280x720_30fps.mp4', '16:9', '0:23'), ('dublin-to-the-maldives', 'Dublin to the Maldives', 'A honeymoon in two flights', 'honeymoon-dublin-to-the-maldives_1280x720_30fps.mp4', '16:9', '0:16')]
     rl = ''.join(vcard(f'/media/{k}-card.jpg', t, p, d, attrs=f'data-open-video="{REEL}{f}" data-aspect="{a}" data-title="{e(t)}"') for k, t, p, f, a, d in reels)
@@ -278,7 +302,7 @@ def pricing():
   </section>
   <div class="band"><section class="wrap" aria-labelledby="incl-t"><h2 class="h2" id="incl-t">Every video includes</h2>{pts([('Your real route', 'On the actual roads, trails, tracks and sea lanes.'), ('Three shapes', 'Widescreen, vertical and square, up to 4K.'), ('Your look', 'Your logo, colors and font, saved for next time.'), ('A card for each stop', 'Nights, distances, dates or highlights, in your words.'), ('One round of changes', 'Timing, labels, colors or the camera.'), ('A first version in 5 business days', 'For up to five videos. Bigger orders on an agreed schedule.')], 'pts-3')}</section></div>
   <section class="sec wrap two" aria-labelledby="ex-t"><h2 class="h2" id="ex-t">If you need more</h2>
-    <dl class="table">{row('Clips, five or more', usd('$69', '€69') + ' each')}{row('Clips, twenty or more', usd('$59', '€59') + ' each')}{row('More than 12 stops', '+' + usd('$19', '€19') + ' a stop')}{row('Longer than 90 seconds', '+' + usd('$69', '€69') + ' a minute')}{row('No Iterra Maps mark', '+' + usd('$29', '€29') + ' a video')}{row('The route changes after delivery', 'Half price', 'We remake the video from your saved style.')}</dl></section>
+    <dl class="table">{row('Clips, five or more', usd('$69', '€69') + ' each')}{row('Clips, twenty or more', usd('$59', '€59') + ' each')}{row('More than 12 stops', '+' + usd('$19', '€19') + ' a stop')}{row('Longer than 90 seconds', '+' + usd('$69', '€69') + ' a minute')}{row('No Iterra Maps mark', '+' + usd('$29', '€29') + ' a video')}{row('A photo flight', 'Ask for a quote', 'Your route over real aerial photos, where sharp photos exist.')}{row('The route changes after delivery', 'Half price', 'We remake the video from your saved style.')}</dl></section>
   <section class="sec wrap" aria-labelledby="sum-t"><h2 class="h2" id="sum-t">Two examples</h2>
     <div class="sums"><div><h3>A week-long ride</h3><p>One route video for the reveal, and a clip for each of seven days.</p><strong>{usd('$662', '€652')}</strong></div><div><h3>Five tours</h3><p>Five route videos in one matching style, each in every shape.</p><strong>{usd('$795', '€745')}</strong></div></div></section>
   <div class="band" id="ordering"><section class="wrap" aria-labelledby="order-t"><h2 class="h2" id="order-t">How ordering works</h2>
@@ -331,4 +355,4 @@ def plain():
 def build(dates):
     pages5.home(); collect(dates)
     for s in SHOWCASES: looks() if s['key'] == 'looks' else example(s['slug'])
-    videos(); who(); audiences(); pricing(); how(); sample(); about(); plain(); flush()
+    flight_page(); videos(); who(); audiences(); pricing(); how(); sample(); about(); plain(); flush()

@@ -167,3 +167,12 @@ a { color: #ff8a6e; text-underline-offset: 3px; } a:hover { color: #ffc3a6; }
 .client { display: grid; grid-template-columns: 1.5fr 1fr; gap: 32px 64px; align-items: center; } .client blockquote { margin: 0; } .client blockquote p { font-size: clamp(38px, 4.4vw, 64px); line-height: 1.05; font-weight: 750; letter-spacing: -.02em; color: var(--text); text-wrap: balance; }
 .client .by { margin: 20px 0 22px; font-size: 20px; color: var(--soft); } .client .by b { display: block; color: var(--text); } .client .btn { margin-top: 24px; }
 @media (max-width: 859px) { .client { grid-template-columns: 1fr; } }
+
+/* photo flights (Jan 2027): the widescreen and the vertical side by side, at the same height */
+.flight .h2 { max-width: 20em; } .flight .lead2 { max-width: 42em; }
+.flight-v { display: grid; grid-template-columns: 3.16fr 1fr; gap: 24px; margin-top: 32px; } .flight-v figure { margin: 0; min-width: 0; } .flight-v figcaption { margin-top: 10px; font-size: 16px; color: var(--quiet); }
+.flight-q { display: flex; align-items: center; justify-content: space-between; gap: 24px 56px; margin-top: 30px; } .flight-q p { max-width: 30em; font-size: 20px; line-height: 1.45; color: var(--soft); } .flight-q b { color: var(--text); } .flight-q .row { flex: none; margin-top: 0; }
+.shapes-2 { grid-template-columns: 1.5fr 1fr; }
+@media (max-width: 1099px) { .flight-q { display: block; } .flight-q .row { margin-top: 20px; } }
+@media (max-width: 859px) { .flight-v { grid-template-columns: 1fr; } .flight-v figure + figure { width: 72%; max-width: 320px; } .shapes-2 { grid-template-columns: 1fr; } }
+.nb { white-space: nowrap; }

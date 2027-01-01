@@ -14,7 +14,7 @@ DOORS = [
 ]
 SIX = [('peru', 'Lima to Machu Picchu', 'Private journey'), ('blueridge', 'The Blue Ridge Parkway', 'Scenic drive'), ('route66', 'Route 66', 'Road trip'),
        ('dc', 'Four days in Washington DC', 'School trip'), ('rail', 'Switzerland by rail', 'Rail journey'), ('hannibal', 'Hannibal’s march on Rome', 'History')]
-LOOKS = [(0, '3D terrain'), (4.7, 'Neon night'), (7.72, 'Island blue'), (12.12, 'Old West'), (16.78, 'City streets'), (20.93, 'Black and gold'), (25.57, 'Antique map'), (29.98, '3D terrain')]   # when each style comes on in hero2-*.mp4
+LOOKS = [(0, 'Photo flight'), (11.0, 'Neon night'), (13.22, 'Island blue'), (17.62, 'Old West'), (22.28, 'City streets'), (26.43, 'Black and gold'), (31.07, 'Antique map'), (34.9, 'Photo flight')]   # when each style comes on in hero3-*.mp4
 DAYS = [('Rockfish Gap to Roanoke', 'approx. 120 miles', 'Depart in the morning. Drive south on the Blue Ridge Parkway. Stop at Peaks of Otter. Overnight in Roanoke.'),
         ('Roanoke to Blowing Rock', 'approx. 174 miles', 'Continue south on the Parkway. Stop at Mabry Mill. Overnight in Blowing Rock.'),
         ('Blowing Rock to Asheville', 'approx. 90 miles', 'Linn Cove Viaduct, Linville Falls and Mount Mitchell. Overnight in Asheville.'),
@@ -48,10 +48,20 @@ def film_card(k, name, kind):
     inner = f'<span class="ph"><img src="{img}" alt="" width="640" height="360" loading="lazy" decoding="async"><span class="len">{dur // 60}:{dur % 60:02d}</span></span><b>{e(name)}</b><span class="k">{e(kind)}</span>'
     return f'<li><a href="/showcase/{s["slug"]}/">{inner}</a></li>' if s else f'<li><button type="button" {opens(k, name)}>{inner}</button></li>'
 
+def flight():
+    """Photo flights (1 Jan 2027): our own Going-to-the-Sun Road, on USGS aerial photos. Always shown with: by quote, and only where sharp photos exist."""
+    return f'''  <div class="band"><section class="wrap flight" aria-labelledby="flight-t">
+    <h2 class="h2" id="flight-t">Photo flights: your route over real aerial photos</h2>
+    <p class="lead2">The camera flies along with your route, past the real mountains, lakes and roads. This is <span class="nb">Going-to-the-Sun</span> Road in Glacier National Park, Montana: 48 miles in 52 seconds.</p>
+    <div class="flight-v"><figure>{video(R2 + 'flight/wide.mp4', 'Photo flight along Going-to-the-Sun Road, Montana', '/media/showcase/flight-wide.jpg', auto=True)}<figcaption>Widescreen</figcaption></figure>
+      <figure>{video(R2 + 'flight/vertical.mp4', 'Photo flight along Going-to-the-Sun Road, vertical version', '/media/showcase/flight-vertical.jpg', 'tall')}<figcaption>Vertical</figcaption></figure></div>
+    <div class="flight-q"><p><b>Priced by quote.</b> We can make one wherever sharp aerial photos exist. Tell us your route and we’ll check.</p><div class="row"><a class="btn" href="#start">Ask about your route</a><a class="btn btn-line" href="/showcase/going-to-the-sun-road/">See what’s in this video</a></div></div>
+  </section></div>'''
+
 def home():
     title, desc = META['']
-    pre = f'''<link rel="preload" as="image" href="{HM}hero2-phone.jpg" media="(max-width: 699px)" fetchpriority="high">
-<link rel="preload" as="image" href="{HM}hero2-wide.jpg" media="(min-width: 700px)" fetchpriority="high">
+    pre = f'''<link rel="preload" as="image" href="{HM}hero3-phone.jpg" media="(max-width: 699px)" fetchpriority="high">
+<link rel="preload" as="image" href="{HM}hero3-wide.jpg" media="(min-width: 700px)" fetchpriority="high">
 '''
     org = {"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Iterra Maps", "url": BASE + "/", "logo": BASE + "/brand/iterra-mark-512.png", "image": BASE + "/og-image.png", "email": "hello@iterramaps.com",
            "description": "Animated route map videos for tour companies, events, channels and families.", "areaServed": ["US", "IE", "GB"], "priceRange": "$$", "address": {"@type": "PostalAddress", "addressLocality": "Dublin", "addressCountry": "IE"}}
@@ -59,14 +69,14 @@ def home():
     doc = head(title, desc, '', '/og-image.png', [org, site, faq_ld(FAQ)], pre) + header6('', home=True) + f'''<main id="main">
   <div class="open">
   <section class="hero" id="top" aria-labelledby="h1">
-    <div class="hero-film"><picture><source media="(max-width: 699px)" srcset="{HM}hero2-phone.jpg"><img src="{HM}hero2-wide.jpg" alt="A road trip drawn on a 3D map of the Blue Ridge mountains" width="1920" height="745" fetchpriority="high"></picture>
-      <video data-loop="{HM}hero2-wide.mp4" data-phone="{HM}hero2-phone.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
+    <div class="hero-film"><picture><source media="(max-width: 699px)" srcset="{HM}hero3-phone.jpg"><img src="{HM}hero3-wide.jpg" alt="Going-to-the-Sun Road in Montana, drawn in red on real aerial photos of the mountains" width="1920" height="744" fetchpriority="high"></picture>
+      <video data-loop="{HM}hero3-wide.mp4" data-phone="{HM}hero3-phone.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
     <div class="hero-in wrap">
       <h1 id="h1"><span>Your route,</span> <span>animated.</span></h1>
       <p class="hero-p"><span>Map videos on the real roads, trails and sea routes.</span> <span>For tours, events, channels and family stories.</span></p>
       <div class="row"><a class="btn" href="#start">Send your route</a><a class="btn btn-line" href="#videos">Watch the videos</a></div>
     </div>
-    <div class="now"><p class="look" aria-hidden="true">Map style:<b data-looks="{e(json.dumps(LOOKS))}">3D terrain</b></p><button type="button" class="motion" hidden><svg viewBox="0 0 14 14" aria-hidden="true"><path fill="currentColor" d=""/></svg></button></div>
+    <div class="now"><p class="look" aria-hidden="true">Map style:<b data-looks="{e(json.dumps(LOOKS))}">Photo flight</b></p><button type="button" class="motion" hidden><svg viewBox="0 0 14 14" aria-hidden="true"><path fill="currentColor" d=""/></svg></button></div>
   </section>
   <div class="strip"><ul class="wrap"><li>From {usd('$179', '€169')}</li><li>First version in 5 business days</li><li>Free 15-second sample</li></ul></div>
   </div>
@@ -75,6 +85,8 @@ def home():
     <div class="wrap"><h2 class="h2" id="doors-t">What is your journey for?</h2></div>
     <ul class="sq">{doors()}</ul>
   </section>
+
+{flight()}
 
   <section class="sec wrap" aria-labelledby="pair-t">
     <h2 class="h2" id="pair-t">You send this. They see that.</h2>
@@ -91,7 +103,7 @@ def home():
 {client()}
 
   <section class="sec wrap" id="videos" aria-labelledby="films-t">
-    <div class="head"><h2 class="h2" id="films-t">Six to start with</h2><a href="/showcase/">See all {len(SHOWCASES) + 2} videos</a></div>
+    <div class="head"><h2 class="h2" id="films-t">Six to start with</h2><a href="/showcase/">See all {len(SHOWCASES) + 3} videos</a></div>
     <ul class="films">{''.join(film_card(*f) for f in SIX)}</ul>
   </section>
 
@@ -103,7 +115,7 @@ def home():
       <div><strong>{usd('$139', '€129')}</strong><span class="d">Each, for twenty or more.</span></div>
       <div><strong>{usd('$79', '€79')}</strong><span class="d">A short clip of one day or leg.</span></div>
     </div>
-    <p class="prices-foot">Half to start, half on delivery. <a href="/pricing/">See everything that’s included</a></p>
+    <p class="prices-foot">Half to start, half on delivery. Photo flights are priced by quote. <a href="/pricing/">See everything that’s included</a></p>
   </section></div>
 
   <section class="sec wrap faq" aria-labelledby="faq-t"><h2 class="h2" id="faq-t">Quick answers</h2><div>{''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in FAQ)}</div></section>
